@@ -1,7 +1,7 @@
-import {AnchorProvider, BN, Program, Wallet} from '@coral-xyz/anchor'
+import {AnchorProvider, BN, Program, Wallet} from '@coral-xyz/trezoa'
 import {ProgramManager} from './idl/program_manager'
 import programManager from './idl/program_manager.json'
-import {Connection, Keypair, PublicKey, SystemProgram} from '@solana/web3.js'
+import {Connection, Keypair, PublicKey, SystemProgram} from '@trezoa/web3.js'
 import {
   getManagedProgramPDA,
   getProgramManagerPDA,
@@ -78,7 +78,7 @@ export const createProgramUpgrade = async ({
     })
   const txid = await methods.rpc()
   console.log(
-    `Successfully created program upgrade for MS_PDA ${multisig.toString()} https://explorer.solana.com/tx/${txid}`
+    `Successfully created program upgrade for MS_PDA ${multisig.toString()} https://explorer.trezoa.com/tx/${txid}`
   )
   return txid
 }

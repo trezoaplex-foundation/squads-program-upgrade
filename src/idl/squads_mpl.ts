@@ -1,6 +1,6 @@
 export declare type SquadsMpl = {
   version: '0.1.1'
-  name: 'squads_mpl'
+  name: 'squads_tpl'
   instructions: [
     {
       name: 'create'

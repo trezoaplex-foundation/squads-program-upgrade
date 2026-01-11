@@ -1,12 +1,12 @@
 name: 'Squads program upgrade'
-description: 'Github action to deploy a squads program upgrade on Solana'
+description: 'Github action to deploy a squads program upgrade on Trezoa'
 author: 'Cardinal Labs'
 branding:
   icon: 'upload'
   color: 'red'
 inputs:
   network-url:
-    description: 'The Solana network'
+    description: 'The Trezoa network'
     required: true
     default: 'devnet'
   program-multisig:

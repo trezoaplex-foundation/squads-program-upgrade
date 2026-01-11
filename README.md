@@ -8,7 +8,7 @@
     <img src="./assets/banner.png" />
 </div>
 
-Use this github action to automate Solana program deployments straight from Github to a governance proposal to upgrade via Squads multisig.
+Use this github action to automate Trezoa program deployments straight from Github to a governance proposal to upgrade via Squads multisig.
 
 ## Usage
 
@@ -17,7 +17,7 @@ You can now consume the action by referencing the v1 branch
 ```yaml
 uses: actions/squads-program-upgrade@v0.2.4
 with:
-  network-url: 'https://api.devnet.solana.com'
+  network-url: 'https://api.devnet.trezoa.com'
   program-multisig: '8QC4Lv3YNAHUmacepqxBKCJY5zx7yrDtQLo9sNFsNnqB'
   program-id: 'prgCo6HJ2bP8xPJ3zwVnfVbqhBbBgY8t7moykr7wzCx'
   program-index: '1'

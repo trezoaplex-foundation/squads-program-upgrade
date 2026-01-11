@@ -1,14 +1,14 @@
-import {AnchorProvider, BN, Program, Wallet, utils} from '@coral-xyz/anchor'
-import squadsMpl from './idl/squads_mpl.json'
+import {AnchorProvider, BN, Program, Wallet, utils} from '@coral-xyz/trezoa'
+import squadsMpl from './idl/squads_tpl.json'
 import {
   Connection,
   Keypair,
   PublicKey,
   SystemProgram,
   Transaction
-} from '@solana/web3.js'
+} from '@trezoa/web3.js'
 import {msProgramId} from './constants'
-import {SquadsMpl} from './idl/squads_mpl'
+import {SquadsMpl} from './idl/squads_tpl'
 import {getAuthorityPDA, getIDLPDA, getIxPDA, getTxPDA} from './pda'
 
 const SET_IDL_BUFFER_IX_DISCRIMINATOR = '40f4bc78a7e9690a03'
@@ -135,7 +135,7 @@ export const createIdlUpgrade = async ({
     program.provider.sendAndConfirm &&
     (await program.provider.sendAndConfirm(tx))
   console.log(
-    `Successfully created idl upgrade for authority ${authority.toString()} https://explorer.solana.com/tx/${txid}`
+    `Successfully created idl upgrade for authority ${authority.toString()} https://explorer.trezoa.com/tx/${txid}`
   )
   return txid
 }

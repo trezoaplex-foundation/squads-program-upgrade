@@ -24,12 +24,12 @@
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noImplicitOverride": true,
+    "noItplicitOverride": true,
     "noUncheckedIndexedAccess": true,
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true,
     "noErrorTruncation": true,
-    "noImplicitAny": true,
+    "noItplicitAny": true,
 
     // sources
     "sourceMap": true,

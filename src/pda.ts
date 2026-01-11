@@ -1,5 +1,5 @@
-import {utils, BN} from '@coral-xyz/anchor'
-import {PublicKey} from '@solana/web3.js'
+import {utils, BN} from '@coral-xyz/trezoa'
+import {PublicKey} from '@trezoa/web3.js'
 
 export const getMsPDA = (createKey: PublicKey, programId: PublicKey) =>
   PublicKey.findProgramAddressSync(
@@ -98,5 +98,5 @@ export const getIxPDA = (
 
 export const getIDLPDA = async (programId: PublicKey) => {
   const [base] = PublicKey.findProgramAddressSync([], programId)
-  return PublicKey.createWithSeed(base, 'anchor:idl', programId)
+  return PublicKey.createWithSeed(base, 'trezoa:idl', programId)
 }

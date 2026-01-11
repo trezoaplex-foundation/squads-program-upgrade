@@ -17,7 +17,7 @@ test('wait 500 ms', async () => {
 
 // shows how the runner will run a javascript action with env / stdout protocol
 test('test runs', () => {
-  process.env['INPUT_NETWORK-URL'] = 'https://api.devnet.solana.com'
+  process.env['INPUT_NETWORK-URL'] = 'https://api.devnet.trezoa.com'
   process.env['INPUT_PROGRAM-MULTISIG'] =
     '8QC4Lv3YNAHUmacepqxBKCJY5zx7yrDtQLo9sNFsNnqB'
   process.env['INPUT_PROGRAM-ID'] =

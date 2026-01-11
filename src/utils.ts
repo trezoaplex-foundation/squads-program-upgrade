@@ -1,5 +1,5 @@
-import {utils} from '@coral-xyz/anchor'
-import {Keypair, PublicKey} from '@solana/web3.js'
+import {utils} from '@coral-xyz/trezoa'
+import {Keypair, PublicKey} from '@trezoa/web3.js'
 
 export const publicKeyFrom = (s: string, n?: string): PublicKey => {
   try {

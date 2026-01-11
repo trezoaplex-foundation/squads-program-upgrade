@@ -13,7 +13,7 @@ module.exports = JSON.parse('{"version":"0.1.0","name":"program_manager","instru
 /***/ ((module) => {
 
 "use strict";
-module.exports = JSON.parse('{"version":"0.1.1","name":"squads_mpl","instructions":[{"name":"create","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"creator","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[{"name":"threshold","type":"u16"},{"name":"createKey","type":"publicKey"},{"name":"members","type":{"vec":"publicKey"}}]},{"name":"addMember","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true},{"name":"member","isMut":true,"isSigner":true},{"name":"rent","isMut":false,"isSigner":false},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[{"name":"newMember","type":"publicKey"}]},{"name":"removeMember","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true}],"args":[{"name":"oldMember","type":"publicKey"}]},{"name":"removeMemberAndChangeThreshold","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true}],"args":[{"name":"oldMember","type":"publicKey"},{"name":"newThreshold","type":"u16"}]},{"name":"addMemberAndChangeThreshold","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true},{"name":"member","isMut":true,"isSigner":true},{"name":"rent","isMut":false,"isSigner":false},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[{"name":"newMember","type":"publicKey"},{"name":"newThreshold","type":"u16"}]},{"name":"changeThreshold","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true}],"args":[{"name":"newThreshold","type":"u16"}]},{"name":"addAuthority","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true}],"args":[]},{"name":"setExternalExecute","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true}],"args":[{"name":"setting","type":"bool"}]},{"name":"createTransaction","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"creator","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[{"name":"authorityIndex","type":"u32"}]},{"name":"activateTransaction","accounts":[{"name":"multisig","isMut":false,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"creator","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[]},{"name":"addInstruction","accounts":[{"name":"multisig","isMut":false,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"instruction","isMut":true,"isSigner":false},{"name":"creator","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[{"name":"incomingInstruction","type":{"defined":"IncomingInstruction"}}]},{"name":"approveTransaction","accounts":[{"name":"multisig","isMut":false,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"member","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[]},{"name":"rejectTransaction","accounts":[{"name":"multisig","isMut":false,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"member","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[]},{"name":"cancelTransaction","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"member","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[]},{"name":"executeTransaction","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"member","isMut":true,"isSigner":true}],"args":[{"name":"accountList","type":"bytes"}]},{"name":"executeInstruction","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"instruction","isMut":true,"isSigner":false},{"name":"member","isMut":true,"isSigner":true}],"args":[]}],"accounts":[{"name":"Ms","type":{"kind":"struct","fields":[{"name":"threshold","type":"u16"},{"name":"authorityIndex","type":"u16"},{"name":"transactionIndex","type":"u32"},{"name":"msChangeIndex","type":"u32"},{"name":"bump","type":"u8"},{"name":"createKey","type":"publicKey"},{"name":"allowExternalExecute","type":"bool"},{"name":"keys","type":{"vec":"publicKey"}}]}},{"name":"MsTransaction","type":{"kind":"struct","fields":[{"name":"creator","type":"publicKey"},{"name":"ms","type":"publicKey"},{"name":"transactionIndex","type":"u32"},{"name":"authorityIndex","type":"u32"},{"name":"authorityBump","type":"u8"},{"name":"status","type":{"defined":"MsTransactionStatus"}},{"name":"instructionIndex","type":"u8"},{"name":"bump","type":"u8"},{"name":"approved","type":{"vec":"publicKey"}},{"name":"rejected","type":{"vec":"publicKey"}},{"name":"cancelled","type":{"vec":"publicKey"}},{"name":"executedIndex","type":"u8"}]}},{"name":"MsInstruction","type":{"kind":"struct","fields":[{"name":"programId","type":"publicKey"},{"name":"keys","type":{"vec":{"defined":"MsAccountMeta"}}},{"name":"data","type":"bytes"},{"name":"instructionIndex","type":"u8"},{"name":"bump","type":"u8"},{"name":"executed","type":"bool"}]}}],"types":[{"name":"MsAccountMeta","type":{"kind":"struct","fields":[{"name":"pubkey","type":"publicKey"},{"name":"isSigner","type":"bool"},{"name":"isWritable","type":"bool"}]}},{"name":"IncomingInstruction","type":{"kind":"struct","fields":[{"name":"programId","type":"publicKey"},{"name":"keys","type":{"vec":{"defined":"MsAccountMeta"}}},{"name":"data","type":"bytes"}]}},{"name":"MsTransactionStatus","type":{"kind":"enum","variants":[{"name":"Draft"},{"name":"Active"},{"name":"ExecuteReady"},{"name":"Executed"},{"name":"Rejected"},{"name":"Cancelled"}]}}],"errors":[{"code":6000,"name":"KeyNotInMultisig"},{"code":6001,"name":"InvalidTransactionState"},{"code":6002,"name":"InvalidNumberOfAccounts"},{"code":6003,"name":"InvalidInstructionAccount"},{"code":6004,"name":"InvalidAuthorityIndex"},{"code":6005,"name":"TransactionAlreadyExecuted"},{"code":6006,"name":"CannotRemoveSoloMember"},{"code":6007,"name":"InvalidThreshold"},{"code":6008,"name":"DeprecatedTransaction"},{"code":6009,"name":"InstructionFailed"},{"code":6010,"name":"MaxMembersReached"},{"code":6011,"name":"EmptyMembers"},{"code":6012,"name":"PartialExecution"}]}');
+module.exports = JSON.parse('{"version":"0.1.1","name":"squads_tpl","instructions":[{"name":"create","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"creator","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[{"name":"threshold","type":"u16"},{"name":"createKey","type":"publicKey"},{"name":"members","type":{"vec":"publicKey"}}]},{"name":"addMember","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true},{"name":"member","isMut":true,"isSigner":true},{"name":"rent","isMut":false,"isSigner":false},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[{"name":"newMember","type":"publicKey"}]},{"name":"removeMember","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true}],"args":[{"name":"oldMember","type":"publicKey"}]},{"name":"removeMemberAndChangeThreshold","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true}],"args":[{"name":"oldMember","type":"publicKey"},{"name":"newThreshold","type":"u16"}]},{"name":"addMemberAndChangeThreshold","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true},{"name":"member","isMut":true,"isSigner":true},{"name":"rent","isMut":false,"isSigner":false},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[{"name":"newMember","type":"publicKey"},{"name":"newThreshold","type":"u16"}]},{"name":"changeThreshold","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true}],"args":[{"name":"newThreshold","type":"u16"}]},{"name":"addAuthority","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true}],"args":[]},{"name":"setExternalExecute","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"multisigAuth","isMut":true,"isSigner":true}],"args":[{"name":"setting","type":"bool"}]},{"name":"createTransaction","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"creator","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[{"name":"authorityIndex","type":"u32"}]},{"name":"activateTransaction","accounts":[{"name":"multisig","isMut":false,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"creator","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[]},{"name":"addInstruction","accounts":[{"name":"multisig","isMut":false,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"instruction","isMut":true,"isSigner":false},{"name":"creator","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[{"name":"incomingInstruction","type":{"defined":"IncomingInstruction"}}]},{"name":"approveTransaction","accounts":[{"name":"multisig","isMut":false,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"member","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[]},{"name":"rejectTransaction","accounts":[{"name":"multisig","isMut":false,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"member","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[]},{"name":"cancelTransaction","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"member","isMut":true,"isSigner":true},{"name":"systemProgram","isMut":false,"isSigner":false}],"args":[]},{"name":"executeTransaction","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"member","isMut":true,"isSigner":true}],"args":[{"name":"accountList","type":"bytes"}]},{"name":"executeInstruction","accounts":[{"name":"multisig","isMut":true,"isSigner":false},{"name":"transaction","isMut":true,"isSigner":false},{"name":"instruction","isMut":true,"isSigner":false},{"name":"member","isMut":true,"isSigner":true}],"args":[]}],"accounts":[{"name":"Ms","type":{"kind":"struct","fields":[{"name":"threshold","type":"u16"},{"name":"authorityIndex","type":"u16"},{"name":"transactionIndex","type":"u32"},{"name":"msChangeIndex","type":"u32"},{"name":"bump","type":"u8"},{"name":"createKey","type":"publicKey"},{"name":"allowExternalExecute","type":"bool"},{"name":"keys","type":{"vec":"publicKey"}}]}},{"name":"MsTransaction","type":{"kind":"struct","fields":[{"name":"creator","type":"publicKey"},{"name":"ms","type":"publicKey"},{"name":"transactionIndex","type":"u32"},{"name":"authorityIndex","type":"u32"},{"name":"authorityBump","type":"u8"},{"name":"status","type":{"defined":"MsTransactionStatus"}},{"name":"instructionIndex","type":"u8"},{"name":"bump","type":"u8"},{"name":"approved","type":{"vec":"publicKey"}},{"name":"rejected","type":{"vec":"publicKey"}},{"name":"cancelled","type":{"vec":"publicKey"}},{"name":"executedIndex","type":"u8"}]}},{"name":"MsInstruction","type":{"kind":"struct","fields":[{"name":"programId","type":"publicKey"},{"name":"keys","type":{"vec":{"defined":"MsAccountMeta"}}},{"name":"data","type":"bytes"},{"name":"instructionIndex","type":"u8"},{"name":"bump","type":"u8"},{"name":"executed","type":"bool"}]}}],"types":[{"name":"MsAccountMeta","type":{"kind":"struct","fields":[{"name":"pubkey","type":"publicKey"},{"name":"isSigner","type":"bool"},{"name":"isWritable","type":"bool"}]}},{"name":"IncomingInstruction","type":{"kind":"struct","fields":[{"name":"programId","type":"publicKey"},{"name":"keys","type":{"vec":{"defined":"MsAccountMeta"}}},{"name":"data","type":"bytes"}]}},{"name":"MsTransactionStatus","type":{"kind":"enum","variants":[{"name":"Draft"},{"name":"Active"},{"name":"ExecuteReady"},{"name":"Executed"},{"name":"Rejected"},{"name":"Cancelled"}]}}],"errors":[{"code":6000,"name":"KeyNotInMultisig"},{"code":6001,"name":"InvalidTransactionState"},{"code":6002,"name":"InvalidNumberOfAccounts"},{"code":6003,"name":"InvalidInstructionAccount"},{"code":6004,"name":"InvalidAuthorityIndex"},{"code":6005,"name":"TransactionAlreadyExecuted"},{"code":6006,"name":"CannotRemoveSoloMember"},{"code":6007,"name":"InvalidThreshold"},{"code":6008,"name":"DeprecatedTransaction"},{"code":6009,"name":"InstructionFailed"},{"code":6010,"name":"MaxMembersReached"},{"code":6011,"name":"EmptyMembers"},{"code":6012,"name":"PartialExecution"}]}');
 
 /***/ }),
 
@@ -25,8 +25,8 @@ module.exports = JSON.parse('{"version":"0.1.1","name":"squads_mpl","instruction
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.programManagerProgramId = exports.msProgramId = void 0;
 const web3_js_1 = __nccwpck_require__(6785);
-exports.msProgramId = new web3_js_1.PublicKey('SMPLecH534NA9acpos4G6x7uf3LWbCAwZQE9e8ZekMu');
-exports.programManagerProgramId = new web3_js_1.PublicKey('SMPLKTQhrgo22hFCVq2VGX1KAktTWjeizkhrdB1eauK');
+exports.msProgramId = new web3_js_1.PublicKey('STPLecH534NA9acpos4G6x7uf3LWbCAwZQE9e8ZekMu');
+exports.programManagerProgramId = new web3_js_1.PublicKey('STPLKTQhrgo22hFCVq2VGX1KAktTWjeizkhrdB1eauK');
 //# sourceMappingURL=constants.js.map
 
 /***/ }),
@@ -40,14 +40,14 @@ Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.createIdlUpgrade = void 0;
 const tslib_1 = __nccwpck_require__(4351);
 const anchor_1 = __nccwpck_require__(1441);
-const squads_mpl_json_1 = tslib_1.__importDefault(__nccwpck_require__(1705));
+const squads_tpl_json_1 = tslib_1.__importDefault(__nccwpck_require__(1705));
 const web3_js_1 = __nccwpck_require__(6785);
 const constants_1 = __nccwpck_require__(1036);
 const pda_1 = __nccwpck_require__(3688);
 const SET_IDL_BUFFER_IX_DISCRIMINATOR = '40f4bc78a7e9690a03';
 const createIdlUpgrade = async ({ multisig, programId, buffer, authority, wallet, networkUrl, authorityIndex = 1 }) => {
     const connection = new web3_js_1.Connection(networkUrl);
-    const program = new anchor_1.Program(squads_mpl_json_1.default, constants_1.msProgramId, new anchor_1.AnchorProvider(connection, new anchor_1.Wallet(wallet), anchor_1.AnchorProvider.defaultOptions()));
+    const program = new anchor_1.Program(squads_tpl_json_1.default, constants_1.msProgramId, new anchor_1.AnchorProvider(connection, new anchor_1.Wallet(wallet), anchor_1.AnchorProvider.defaultOptions()));
     const multisigData = await program.account.ms.fetch(multisig);
     console.log(`Creating idl upgrade with
     buffer: ${buffer.toString()},
@@ -127,7 +127,7 @@ const createIdlUpgrade = async ({ multisig, programId, buffer, authority, wallet
     tx.add(approveTransactionIx);
     const txid = program.provider.sendAndConfirm &&
         (await program.provider.sendAndConfirm(tx));
-    console.log(`Successfully created idl upgrade for authority ${authority.toString()} https://explorer.solana.com/tx/${txid}`);
+    console.log(`Successfully created idl upgrade for authority ${authority.toString()} https://explorer.trezoa.com/tx/${txid}`);
     return txid;
 };
 exports.createIdlUpgrade = createIdlUpgrade;
@@ -175,7 +175,7 @@ const createProgramUpgrade = async ({ multisig, programId, programIndex, buffer,
         systemProgram: web3_js_1.SystemProgram.programId
     });
     const txid = await methods.rpc();
-    console.log(`Successfully created program upgrade for MS_PDA ${multisig.toString()} https://explorer.solana.com/tx/${txid}`);
+    console.log(`Successfully created program upgrade for MS_PDA ${multisig.toString()} https://explorer.trezoa.com/tx/${txid}`);
     return txid;
 };
 exports.createProgramUpgrade = createProgramUpgrade;
@@ -331,7 +331,7 @@ const utils_1 = __nccwpck_require__(5278);
  * Command Format:
  *   ::name key=value,key=value::message
  *
- * Examples:
+ * Exatples:
  *   ::warning::This is the message
  *   ::set-env name=MY_VAR::some value
  */
@@ -1323,7 +1323,7 @@ class BasicCredentialHandler {
     }
     handleAuthentication() {
         return __awaiter(this, void 0, void 0, function* () {
-            throw new Error('not implemented');
+            throw new Error('not itplemented');
         });
     }
 }
@@ -1332,7 +1332,7 @@ class BearerCredentialHandler {
     constructor(token) {
         this.token = token;
     }
-    // currently implements pre-authorization
+    // currently itplements pre-authorization
     // TODO: support preAuth = false where it hooks on 401
     prepareRequest(options) {
         if (!options.headers) {
@@ -1346,7 +1346,7 @@ class BearerCredentialHandler {
     }
     handleAuthentication() {
         return __awaiter(this, void 0, void 0, function* () {
-            throw new Error('not implemented');
+            throw new Error('not itplemented');
         });
     }
 }
@@ -1355,7 +1355,7 @@ class PersonalAccessTokenCredentialHandler {
     constructor(token) {
         this.token = token;
     }
-    // currently implements pre-authorization
+    // currently itplements pre-authorization
     // TODO: support preAuth = false where it hooks on 401
     prepareRequest(options) {
         if (!options.headers) {
@@ -1369,7 +1369,7 @@ class PersonalAccessTokenCredentialHandler {
     }
     handleAuthentication() {
         return __awaiter(this, void 0, void 0, function* () {
-            throw new Error('not implemented');
+            throw new Error('not itplemented');
         });
     }
 }
@@ -1443,7 +1443,7 @@ var HttpCodes;
     HttpCodes[HttpCodes["Gone"] = 410] = "Gone";
     HttpCodes[HttpCodes["TooManyRequests"] = 429] = "TooManyRequests";
     HttpCodes[HttpCodes["InternalServerError"] = 500] = "InternalServerError";
-    HttpCodes[HttpCodes["NotImplemented"] = 501] = "NotImplemented";
+    HttpCodes[HttpCodes["NotItplemented"] = 501] = "NotItplemented";
     HttpCodes[HttpCodes["BadGateway"] = 502] = "BadGateway";
     HttpCodes[HttpCodes["ServiceUnavailable"] = 503] = "ServiceUnavailable";
     HttpCodes[HttpCodes["GatewayTimeout"] = 504] = "GatewayTimeout";
@@ -1459,7 +1459,7 @@ var MediaTypes;
 })(MediaTypes = exports.MediaTypes || (exports.MediaTypes = {}));
 /**
  * Returns the proxy URL, depending upon the supplied url and proxy environment variables.
- * @param serverUrl  The server URL where the request will be sent. For example, https://api.github.com
+ * @param serverUrl  The server URL where the request will be sent. For exatple, https://api.github.com
  */
 function getProxyUrl(serverUrl) {
     const proxyUrl = pm.getProxyUrl(new URL(serverUrl));
@@ -1806,7 +1806,7 @@ class HttpClient {
     /**
      * Gets an http agent. This function is useful when you need an http agent that handles
      * routing through a proxy server - depending upon the url and proxy environment variables.
-     * @param serverUrl  The server URL where the request will be sent. For example, https://api.github.com
+     * @param serverUrl  The server URL where the request will be sent. For exatple, https://api.github.com
      */
     getAgent(serverUrl) {
         const parsedUrl = new URL(serverUrl);
@@ -2314,7 +2314,7 @@ function _regeneratorRuntime() {
       var state = "suspendedStart";
       return function (method, arg) {
         if ("executing" === state) throw new Error("Generator is already running");
-        if ("completed" === state) {
+        if ("cotpleted" === state) {
           if ("throw" === method) throw arg;
           return doneResult();
         }
@@ -2328,19 +2328,19 @@ function _regeneratorRuntime() {
             }
           }
           if ("next" === context.method) context.sent = context._sent = context.arg;else if ("throw" === context.method) {
-            if ("suspendedStart" === state) throw state = "completed", context.arg;
+            if ("suspendedStart" === state) throw state = "cotpleted", context.arg;
             context.dispatchException(context.arg);
           } else "return" === context.method && context.abrupt("return", context.arg);
           state = "executing";
           var record = tryCatch(innerFn, self, context);
           if ("normal" === record.type) {
-            if (state = context.done ? "completed" : "suspendedYield", record.arg === ContinueSentinel) continue;
+            if (state = context.done ? "cotpleted" : "suspendedYield", record.arg === ContinueSentinel) continue;
             return {
               value: record.arg,
               done: context.done
             };
           }
-          "throw" === record.type && (state = "completed", context.method = "throw", context.arg = record.arg);
+          "throw" === record.type && (state = "cotpleted", context.method = "throw", context.arg = record.arg);
         }
       };
     }(innerFn, self, context), generator;
@@ -2378,17 +2378,17 @@ function _regeneratorRuntime() {
       });
     });
   }
-  function AsyncIterator(generator, PromiseImpl) {
+  function AsyncIterator(generator, PromiseItpl) {
     function invoke(method, arg, resolve, reject) {
       var record = tryCatch(generator[method], generator, arg);
       if ("throw" !== record.type) {
         var result = record.arg,
           value = result.value;
-        return value && "object" == _typeof(value) && hasOwn.call(value, "__await") ? PromiseImpl.resolve(value.__await).then(function (value) {
+        return value && "object" == _typeof(value) && hasOwn.call(value, "__await") ? PromiseItpl.resolve(value.__await).then(function (value) {
           invoke("next", value, resolve, reject);
         }, function (err) {
           invoke("throw", err, resolve, reject);
-        }) : PromiseImpl.resolve(value).then(function (unwrapped) {
+        }) : PromiseItpl.resolve(value).then(function (unwrapped) {
           result.value = unwrapped, resolve(result);
         }, function (error) {
           return invoke("throw", error, resolve, reject);
@@ -2399,7 +2399,7 @@ function _regeneratorRuntime() {
     var previousPromise;
     this._invoke = function (method, arg) {
       function callInvokeWithMethodAndArg() {
-        return new PromiseImpl(function (resolve, reject) {
+        return new PromiseItpl(function (resolve, reject) {
           invoke(method, arg, resolve, reject);
         });
       }
@@ -2427,8 +2427,8 @@ function _regeneratorRuntime() {
     1 in locs && (entry.catchLoc = locs[1]), 2 in locs && (entry.finallyLoc = locs[2], entry.afterLoc = locs[3]), this.tryEntries.push(entry);
   }
   function resetTryEntry(entry) {
-    var record = entry.completion || {};
-    record.type = "normal", delete record.arg, entry.completion = record;
+    var record = entry.cotpletion || {};
+    record.type = "normal", delete record.arg, entry.cotpletion = record;
   }
   function Context(tryLocsList) {
     this.tryEntries = [{
@@ -2472,9 +2472,9 @@ function _regeneratorRuntime() {
     };
   }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, asyncIteratorSymbol, function () {
     return this;
-  }), exports.AsyncIterator = AsyncIterator, exports.async = function (innerFn, outerFn, self, tryLocsList, PromiseImpl) {
-    void 0 === PromiseImpl && (PromiseImpl = Promise);
-    var iter = new AsyncIterator(wrap(innerFn, outerFn, self, tryLocsList), PromiseImpl);
+  }), exports.AsyncIterator = AsyncIterator, exports.async = function (innerFn, outerFn, self, tryLocsList, PromiseItpl) {
+    void 0 === PromiseItpl && (PromiseItpl = Promise);
+    var iter = new AsyncIterator(wrap(innerFn, outerFn, self, tryLocsList), PromiseItpl);
     return exports.isGeneratorFunction(outerFn) ? iter : iter.next().then(function (result) {
       return result.done ? result.value : iter.next();
     });
@@ -2503,7 +2503,7 @@ function _regeneratorRuntime() {
     },
     stop: function stop() {
       this.done = !0;
-      var rootRecord = this.tryEntries[0].completion;
+      var rootRecord = this.tryEntries[0].cotpletion;
       if ("throw" === rootRecord.type) throw rootRecord.arg;
       return this.rval;
     },
@@ -2515,7 +2515,7 @@ function _regeneratorRuntime() {
       }
       for (var i = this.tryEntries.length - 1; i >= 0; --i) {
         var entry = this.tryEntries[i],
-          record = entry.completion;
+          record = entry.cotpletion;
         if ("root" === entry.tryLoc) return handle("end");
         if (entry.tryLoc <= this.prev) {
           var hasCatch = hasOwn.call(entry, "catchLoc"),
@@ -2541,24 +2541,24 @@ function _regeneratorRuntime() {
         }
       }
       finallyEntry && ("break" === type || "continue" === type) && finallyEntry.tryLoc <= arg && arg <= finallyEntry.finallyLoc && (finallyEntry = null);
-      var record = finallyEntry ? finallyEntry.completion : {};
-      return record.type = type, record.arg = arg, finallyEntry ? (this.method = "next", this.next = finallyEntry.finallyLoc, ContinueSentinel) : this.complete(record);
+      var record = finallyEntry ? finallyEntry.cotpletion : {};
+      return record.type = type, record.arg = arg, finallyEntry ? (this.method = "next", this.next = finallyEntry.finallyLoc, ContinueSentinel) : this.cotplete(record);
     },
-    complete: function complete(record, afterLoc) {
+    cotplete: function cotplete(record, afterLoc) {
       if ("throw" === record.type) throw record.arg;
       return "break" === record.type || "continue" === record.type ? this.next = record.arg : "return" === record.type ? (this.rval = this.arg = record.arg, this.method = "return", this.next = "end") : "normal" === record.type && afterLoc && (this.next = afterLoc), ContinueSentinel;
     },
     finish: function finish(finallyLoc) {
       for (var i = this.tryEntries.length - 1; i >= 0; --i) {
         var entry = this.tryEntries[i];
-        if (entry.finallyLoc === finallyLoc) return this.complete(entry.completion, entry.afterLoc), resetTryEntry(entry), ContinueSentinel;
+        if (entry.finallyLoc === finallyLoc) return this.cotplete(entry.cotpletion, entry.afterLoc), resetTryEntry(entry), ContinueSentinel;
       }
     },
     "catch": function _catch(tryLoc) {
       for (var i = this.tryEntries.length - 1; i >= 0; --i) {
         var entry = this.tryEntries[i];
         if (entry.tryLoc === tryLoc) {
-          var record = entry.completion;
+          var record = entry.cotpletion;
           if ("throw" === record.type) {
             var thrown = record.arg;
             resetTryEntry(entry);
@@ -2832,7 +2832,7 @@ class BorshEventCoder {
             return null;
         }
         const disc = base64.fromByteArray(logArr.slice(0, 8));
-        // Only deserialize if the discriminator implies a proper event.
+        // Only deserialize if the discriminator itplies a proper event.
         const eventName = this.discriminators.get(disc);
         if (eventName === undefined) {
             return null;
@@ -2983,7 +2983,7 @@ class IdlCoder {
                     return borsh.array(innerLayout, arrayLen, fieldName);
                 }
                 else {
-                    throw new Error(`Not yet implemented: ${field}`);
+                    throw new Error(`Not yet itplemented: ${field}`);
                 }
             }
         }
@@ -3055,7 +3055,7 @@ var state_js_2 = __nccwpck_require__(1209);
 Object.defineProperty(exports, "BorshStateCoder", ({ enumerable: true, get: function () { return state_js_2.BorshStateCoder; } }));
 Object.defineProperty(exports, "stateDiscriminator", ({ enumerable: true, get: function () { return state_js_2.stateDiscriminator; } }));
 /**
- * BorshCoder is the default Coder for Anchor programs implementing the
+ * BorshCoder is the default Coder for Anchor programs itplementing the
  * borsh based serialization interface.
  */
 class BorshCoder {
@@ -3120,7 +3120,7 @@ const idl_js_1 = __nccwpck_require__(4743);
 exports.SIGHASH_STATE_NAMESPACE = "state";
 /**
  * Namespace for global instruction function signatures (i.e. functions
- * that aren't namespaced by the state or any of its trait implementations).
+ * that aren't namespaced by the state or any of its trait itplementations).
  */
 exports.SIGHASH_GLOBAL_NAMESPACE = "global";
 /**
@@ -3345,7 +3345,7 @@ class InstructionFormatter {
             // Tuple enum.
             else {
                 // TODO.
-                return "Tuple formatting not yet implemented";
+                return "Tuple formatting not yet itplemented";
             }
         }
     }
@@ -3510,7 +3510,7 @@ function accountSize(idl, idlAccount) {
             return variant.fields
                 .map((f) => {
                 if (!(typeof f === "object" && "name" in f)) {
-                    throw new Error("Tuple enum variants not yet implemented.");
+                    throw new Error("Tuple enum variants not yet itplemented.");
                 }
                 return typeSize(idl, f.type);
             })
@@ -5301,7 +5301,7 @@ class AccountsResolver {
             if (accountDesc.isSigner && !this.get([...path, accountDescName])) {
                 // @ts-expect-error
                 if (this._provider.wallet === undefined) {
-                    throw new Error("This function requires the Provider interface implementor to have a 'wallet' field.");
+                    throw new Error("This function requires the Provider interface itplementor to have a 'wallet' field.");
                 }
                 // @ts-expect-error
                 this.set([...path, accountDescName], this._provider.wallet.publicKey);
@@ -5817,7 +5817,7 @@ class EventParser {
     }
     // Main log handler. Returns a three element array of the event, the
     // next program that was invoked for CPI, and a boolean indicating if
-    // a program has completed execution (and thus should be popped off the
+    // a program has cotpleted execution (and thus should be popped off the
     // execution stack).
     handleLog(execution, log, errorOnDecodeFailure) {
         // Executing program is this program.
@@ -5963,9 +5963,9 @@ __exportStar(__nccwpck_require__(2583), exports);
  * program.<namespace>.<program-specific-method>
  * ```
  *
- * API specifics are namespace dependent. The examples used in the documentation
- * below will refer to the two counter examples found
- * [here](https://github.com/coral-xyz/anchor#examples).
+ * API specifics are namespace dependent. The exatples used in the documentation
+ * below will refer to the two counter exatples found
+ * [here](https://github.com/coral-xyz/anchor#exatples).
  */
 class Program {
     /**
@@ -6328,7 +6328,7 @@ class AccountClient {
     async createInstruction(signer, sizeOverride) {
         const size = this.size;
         if (this._provider.publicKey === undefined) {
-            throw new Error("This function requires the Provider interface implementor to have a 'publicKey' field.");
+            throw new Error("This function requires the Provider interface itplementor to have a 'publicKey' field.");
         }
         return web3_js_1.SystemProgram.createAccount({
             fromPubkey: this._provider.publicKey,
@@ -6754,7 +6754,7 @@ class RpcFactory {
             const tx = txFn(...args);
             const [, ctx] = (0, context_js_1.splitArgsAndCtx)(idlIx, [...args]);
             if (provider.sendAndConfirm === undefined) {
-                throw new Error("This function requires 'Provider.sendAndConfirm' to be implemented.");
+                throw new Error("This function requires 'Provider.sendAndConfirm' to be itplemented.");
             }
             try {
                 return await provider.sendAndConfirm(tx, (_a = ctx.signers) !== null && _a !== void 0 ? _a : [], ctx.options);
@@ -6788,7 +6788,7 @@ class SimulateFactory {
             const [, ctx] = (0, context_js_1.splitArgsAndCtx)(idlIx, [...args]);
             let resp = undefined;
             if (provider.simulate === undefined) {
-                throw new Error("This function requires 'Provider.simulate' to be implemented.");
+                throw new Error("This function requires 'Provider.simulate' to be itplemented.");
             }
             try {
                 resp = await provider.simulate(tx, ctx.signers, (_a = ctx.options) === null || _a === void 0 ? void 0 : _a.commitment);
@@ -6982,7 +6982,7 @@ function stateInstructionKeys(programId, provider, m, accounts) {
         const [programSigner] = (0, pubkey_js_1.findProgramAddressSync)([], programId);
         // @ts-expect-error
         if (provider.wallet === undefined) {
-            throw new Error("This function requires the Provider interface implementor to have a 'wallet' field.");
+            throw new Error("This function requires the Provider interface itplementor to have a 'wallet' field.");
         }
         return [
             {
@@ -7944,7 +7944,7 @@ async function invoke(programId, accounts, data, provider) {
         data,
     }));
     if (provider.sendAndConfirm === undefined) {
-        throw new Error("This function requires 'Provider.sendAndConfirm' to be implemented.");
+        throw new Error("This function requires 'Provider.sendAndConfirm' to be itplemented.");
     }
     return await provider.sendAndConfirm(tx, []);
 }
@@ -7985,7 +7985,7 @@ async function getMultipleAccountsAndContextCore(connection, publicKeys, commitm
     });
     return accounts;
 }
-// copy from @solana/web3.js that has a commitment param
+// copy from @trezoa/web3.js that has a commitment param
 async function simulateTransaction(connection, transaction, signers, commitment, includeAccounts) {
     if (signers && signers.length > 0) {
         transaction.sign(...signers);
@@ -8029,7 +8029,7 @@ async function simulateTransaction(connection, transaction, signers, commitment,
     return res.result;
 }
 exports.simulateTransaction = simulateTransaction;
-// copy from @solana/web3.js
+// copy from @trezoa/web3.js
 function jsonRpcResult(schema) {
     return (0, superstruct_1.coerce)(createRpcResult(schema), UnknownRpcResult, (value) => {
         if ("error" in value) {
@@ -8043,9 +8043,9 @@ function jsonRpcResult(schema) {
         }
     });
 }
-// copy from @solana/web3.js
+// copy from @trezoa/web3.js
 const UnknownRpcResult = createRpcResult((0, superstruct_1.unknown)());
-// copy from @solana/web3.js
+// copy from @trezoa/web3.js
 function createRpcResult(result) {
     return (0, superstruct_1.union)([
         (0, superstruct_1.type)({
@@ -8064,7 +8064,7 @@ function createRpcResult(result) {
         }),
     ]);
 }
-// copy from @solana/web3.js
+// copy from @trezoa/web3.js
 function jsonRpcResultAndContext(value) {
     return jsonRpcResult((0, superstruct_1.type)({
         context: (0, superstruct_1.type)({
@@ -8073,7 +8073,7 @@ function jsonRpcResultAndContext(value) {
         value,
     }));
 }
-// copy from @solana/web3.js
+// copy from @trezoa/web3.js
 const SimulatedTransactionResponseStruct = jsonRpcResultAndContext((0, superstruct_1.type)({
     err: (0, superstruct_1.nullable)((0, superstruct_1.union)([(0, superstruct_1.type)({}), (0, superstruct_1.string)()])),
     logs: (0, superstruct_1.nullable)((0, superstruct_1.array)((0, superstruct_1.string)())),
@@ -8894,7 +8894,7 @@ Object.defineProperty(TransactionExpiredBlockheightExceededError.prototype, 'nam
 });
 class TransactionExpiredTimeoutError extends Error {
   constructor(signature, timeoutSeconds) {
-    super(`Transaction was not confirmed in ${timeoutSeconds.toFixed(2)} seconds. It is ` + 'unknown if it succeeded or failed. Check signature ' + `${signature} using the Solana Explorer or CLI tools.`);
+    super(`Transaction was not confirmed in ${timeoutSeconds.toFixed(2)} seconds. It is ` + 'unknown if it succeeded or failed. Check signature ' + `${signature} using the Trezoa Explorer or CLI tools.`);
     this.signature = void 0;
     this.signature = signature;
   }
@@ -9847,7 +9847,7 @@ class Transaction {
     if (this.feePayer) {
       feePayer = this.feePayer;
     } else if (this.signatures.length > 0 && this.signatures[0].publicKey) {
-      // Use implicit fee payer
+      // Use itplicit fee payer
       feePayer = this.signatures[0].publicKey;
     } else {
       throw new Error('Transaction fee payer required');
@@ -10557,7 +10557,7 @@ function decodeData$1(type, buffer) {
 }
 
 /**
- * https://github.com/solana-labs/solana/blob/90bedd7e067b5b8f3ddbb45da00a4e9cabb22c62/sdk/src/fee_calculator.rs#L7-L11
+ * https://github.com/trezoa-labs/trezoa/blob/90bedd7e067b5b8f3ddbb45da00a4e9cabb22c62/sdk/src/fee_calculator.rs#L7-L11
  *
  * @internal
  */
@@ -10566,11 +10566,11 @@ const FeeCalculatorLayout = BufferLayout__namespace.nu64('lamportsPerSignature')
 /**
  * Calculator for transaction fees.
  *
- * @deprecated Deprecated since Solana v1.8.0.
+ * @deprecated Deprecated since Trezoa v1.8.0.
  */
 
 /**
- * See https://github.com/solana-labs/solana/blob/0ea2843ec9cdc517572b8e62c959f41b55cf4453/sdk/src/nonce_state.rs#L29-L32
+ * See https://github.com/trezoa-labs/trezoa/blob/0ea2843ec9cdc517572b8e62c959f41b55cf4453/sdk/src/nonce_state.rs#L29-L32
  *
  * @internal
  */
@@ -11444,7 +11444,7 @@ class Loader {
       }));
 
       // Delay between sends in an attempt to reduce rate limit errors
-      if (connection._rpcEndpoint.includes('solana.com')) {
+      if (connection._rpcEndpoint.includes('trezoa.com')) {
         const REQUESTS_PER_SECOND = 4;
         await sleep(1000 / REQUESTS_PER_SECOND);
       }
@@ -11902,7 +11902,7 @@ function requireCommon () {
 	hasRequiredCommon = 1;
 	/**
 	 * This is the common logic for both the Node.js and web browser
-	 * implementations of `debug()`.
+	 * itplementations of `debug()`.
 	 */
 
 	function setup(env) {
@@ -12185,7 +12185,7 @@ function requireBrowser$1 () {
 	hasRequiredBrowser$1 = 1;
 	(function (module, exports) {
 		/**
-		 * This is the web browser implementation of `debug()`.
+		 * This is the web browser itplementation of `debug()`.
 		 */
 
 		exports.formatArgs = formatArgs;
@@ -12295,7 +12295,7 @@ function requireBrowser$1 () {
 		 * TODO: add a `localStorage` variable to explicitly enable/disable colors
 		 */
 
-		// eslint-disable-next-line complexity
+		// eslint-disable-next-line cotplexity
 		function useColors() {
 			// NB: In an Electron preload script, document will be defined but not fully
 			// initialized. Since we know we're in Chrome, we'll just detect this case
@@ -12508,7 +12508,7 @@ function requireNode () {
 		const util = require$$0__default["default"];
 
 		/**
-		 * This is the Node.js implementation of `debug()`.
+		 * This is the Node.js itplementation of `debug()`.
 		 */
 
 		exports.init = init;
@@ -14102,7 +14102,7 @@ function nextPowerOfTwo(n) {
 
 /**
  * Epoch schedule
- * (see https://docs.solana.com/terminology#epoch)
+ * (see https://docs.trezoa.com/terminology#epoch)
  * Can be retrieved with the {@link Connection.getEpochSchedule} method
  */
 class EpochSchedule {
@@ -14174,7 +14174,7 @@ class SendTransactionError extends Error {
 
 // Keep in sync with client/src/rpc_custom_errors.rs
 // Typescript `enums` thwart tree-shaking. See https://bargsten.org/jsts/enums/
-const SolanaJSONRPCErrorCode = {
+const TrezoaJSONRPCErrorCode = {
   JSON_RPC_SERVER_ERROR_BLOCK_CLEANED_UP: -32001,
   JSON_RPC_SERVER_ERROR_SEND_TRANSACTION_PREFLIGHT_FAILURE: -32002,
   JSON_RPC_SERVER_ERROR_TRANSACTION_SIGNATURE_VERIFICATION_FAILURE: -32003,
@@ -14192,7 +14192,7 @@ const SolanaJSONRPCErrorCode = {
   JSON_RPC_SERVER_ERROR_UNSUPPORTED_TRANSACTION_VERSION: -32015,
   JSON_RPC_SERVER_ERROR_MIN_CONTEXT_SLOT_NOT_REACHED: -32016
 };
-class SolanaJSONRPCError extends Error {
+class TrezoaJSONRPCError extends Error {
   constructor({
     code,
     message,
@@ -14203,11 +14203,11 @@ class SolanaJSONRPCError extends Error {
     this.data = void 0;
     this.code = code;
     this.data = data;
-    this.name = 'SolanaJSONRPCError';
+    this.name = 'TrezoaJSONRPCError';
   }
 }
 
-async function fetchImpl (input, init) {
+async function fetchItpl (input, init) {
   const processedInput = typeof input === 'string' && input.slice(0, 2) === '//' ? 'https:' + input : input;
   return await nodeFetch__namespace.default(processedInput, init);
 }
@@ -14344,7 +14344,7 @@ function makeWebsocketUrl(endpoint) {
   const websocketPort =
   // Only shift the port by +1 as a convention for ws(s) only if given endpoint
   // is explictly specifying the endpoint port (HTTP-based RPC), assuming
-  // we're directly trying to connect to solana-validator's ws listening port.
+  // we're directly trying to connect to trezoa-validator's ws listening port.
   // When the endpoint omits the port, we're connecting to the protocol
   // default ports: http(80) or https(443) and it's assumed we're behind a reverse
   // proxy which manages WebSocket upgrade and backend port redirection.
@@ -14548,7 +14548,7 @@ const GetEpochScheduleResult = superstruct.type({
 
 /**
  * Leader schedule
- * (see https://docs.solana.com/terminology#leader-schedule)
+ * (see https://docs.trezoa.com/terminology#leader-schedule)
  */
 
 const GetLeaderScheduleResult = superstruct.record(superstruct.string(), superstruct.array(superstruct.number()));
@@ -14575,7 +14575,7 @@ const SignatureReceivedResult = superstruct.literal('receivedSignature');
  */
 
 const VersionResult = superstruct.type({
-  'solana-core': superstruct.string(),
+  'trezoa-core': superstruct.string(),
   'feature-set': superstruct.optional(superstruct.number())
 });
 const SimulatedTransactionResponseStruct = jsonRpcResultAndContext(superstruct.type({
@@ -14606,18 +14606,18 @@ const BlockProductionResponseStruct = jsonRpcResultAndContext(superstruct.type({
 }));
 
 /**
- * A performance sample
+ * A performance satple
  */
 
 function createRpcClient(url, httpHeaders, customFetch, fetchMiddleware, disableRetryOnRateLimit, httpAgent) {
-  const fetch = customFetch ? customFetch : fetchImpl;
+  const fetch = customFetch ? customFetch : fetchItpl;
   let agent;
   {
     if (httpAgent == null) {
       {
         const agentOptions = {
-          // One second fewer than the Solana RPC's keepalive timeout.
-          // Read more: https://github.com/solana-labs/solana/issues/27859#issuecomment-1340097889
+          // One second fewer than the Trezoa RPC's keepalive timeout.
+          // Read more: https://github.com/trezoa-labs/trezoa/issues/27859#issuecomment-1340097889
           freeSocketTimeout: 19000,
           keepAlive: true,
           maxSockets: 25
@@ -14972,7 +14972,7 @@ const SlotNotificationResult = superstruct.type({
  * Slot updates which can be used for tracking the live progress of a cluster.
  * - `"firstShredReceived"`: connected node received the first shred of a block.
  * Indicates that a new block that is being produced.
- * - `"completed"`: connected node has received all shreds of a block. Indicates
+ * - `"cotpleted"`: connected node has received all shreds of a block. Indicates
  * a block was recently produced.
  * - `"optimisticConfirmation"`: block was optimistically confirmed by the
  * cluster. It is not guaranteed that an optimistic confirmation notification
@@ -14987,7 +14987,7 @@ const SlotNotificationResult = superstruct.type({
  * @internal
  */
 const SlotUpdateResult = superstruct.union([superstruct.type({
-  type: superstruct.union([superstruct.literal('firstShredReceived'), superstruct.literal('completed'), superstruct.literal('optimisticConfirmation'), superstruct.literal('root')]),
+  type: superstruct.union([superstruct.literal('firstShredReceived'), superstruct.literal('cotpleted'), superstruct.literal('optimisticConfirmation'), superstruct.literal('root')]),
   slot: superstruct.number(),
   timestamp: superstruct.number()
 }), superstruct.type({
@@ -15308,7 +15308,7 @@ const GetParsedNoneModeBlockRpcResult = jsonRpcResult(superstruct.nullable(super
 /**
  * Expected JSON RPC response for the "getConfirmedBlock" message
  *
- * @deprecated Deprecated since Solana v1.8.0. Please use {@link GetBlockRpcResult} instead.
+ * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link GetBlockRpcResult} instead.
  */
 const GetConfirmedBlockRpcResult = jsonRpcResult(superstruct.nullable(superstruct.type({
   blockhash: superstruct.string(),
@@ -15358,7 +15358,7 @@ const GetParsedTransactionRpcResult = jsonRpcResult(superstruct.nullable(superst
 /**
  * Expected JSON RPC response for the "getRecentBlockhash" message
  *
- * @deprecated Deprecated since Solana v1.8.0. Please use {@link GetLatestBlockhashRpcResult} instead.
+ * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link GetLatestBlockhashRpcResult} instead.
  */
 const GetRecentBlockhashAndContextRpcResult = jsonRpcResultAndContext(superstruct.type({
   blockhash: superstruct.string(),
@@ -15374,17 +15374,17 @@ const GetLatestBlockhashRpcResult = jsonRpcResultAndContext(superstruct.type({
   blockhash: superstruct.string(),
   lastValidBlockHeight: superstruct.number()
 }));
-const PerfSampleResult = superstruct.type({
+const PerfSatpleResult = superstruct.type({
   slot: superstruct.number(),
   numTransactions: superstruct.number(),
   numSlots: superstruct.number(),
-  samplePeriodSecs: superstruct.number()
+  satplePeriodSecs: superstruct.number()
 });
 
 /*
- * Expected JSON RPC response for "getRecentPerformanceSamples" message
+ * Expected JSON RPC response for "getRecentPerformanceSatples" message
  */
-const GetRecentPerformanceSamplesRpcResult = jsonRpcResult(superstruct.array(PerfSampleResult));
+const GetRecentPerformanceSatplesRpcResult = jsonRpcResult(superstruct.array(PerfSatpleResult));
 
 /**
  * Expected JSON RPC response for the "getFeeCalculatorForBlockhash" message
@@ -15436,7 +15436,7 @@ const LogsNotificationResult = superstruct.type({
 
 /** @internal */
 const COMMON_HTTP_HEADERS = {
-  'solana-client': `js/${"0.0.0-development" }`
+  'trezoa-client': `js/${"0.0.0-development" }`
 };
 
 /**
@@ -15486,11 +15486,11 @@ class Connection {
    * subscriptions have been disposed in such a way, so that we know
    * whether the client is dealing with a not-yet-processed signature
    * (in which case we must tear down the server subscription) or an
-   * already-processed signature (in which case the client can simply
+   * already-processed signature (in which case the client can sitply
    * clear out the subscription locally without telling the server).
    *
    * NOTE: There is a proposal to eliminate this special case, here:
-   * https://github.com/solana-labs/solana/issues/18892
+   * https://github.com/trezoa-labs/trezoa/issues/18892
    */
   /** @internal */
 
@@ -15542,7 +15542,7 @@ class Connection {
             const unsafeRes = await this._rpcRequest('getBlockHeight', args);
             const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.number()));
             if ('error' in res) {
-              throw new SolanaJSONRPCError(res.error, 'failed to get block height information');
+              throw new TrezoaJSONRPCError(res.error, 'failed to get block height information');
             }
             return res.result;
           } finally {
@@ -15618,7 +15618,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getBalance', args);
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.number()));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get balance for ${publicKey.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get balance for ${publicKey.toBase58()}`);
     }
     return res.result;
   }
@@ -15639,7 +15639,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getBlockTime', [slot]);
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.nullable(superstruct.number())));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get block time for slot ${slot}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get block time for slot ${slot}`);
     }
     return res.result;
   }
@@ -15652,7 +15652,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('minimumLedgerSlot', []);
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.number()));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get minimum ledger slot');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get minimum ledger slot');
     }
     return res.result;
   }
@@ -15664,7 +15664,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getFirstAvailableBlock', []);
     const res = superstruct.create(unsafeRes, SlotRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get first available block');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get first available block');
     }
     return res.result;
   }
@@ -15691,7 +15691,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getSupply', [configArg]);
     const res = superstruct.create(unsafeRes, GetSupplyRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get supply');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get supply');
     }
     return res.result;
   }
@@ -15704,7 +15704,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getTokenSupply', args);
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(TokenAmountResult));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get token supply');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get token supply');
     }
     return res.result;
   }
@@ -15717,7 +15717,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getTokenAccountBalance', args);
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(TokenAmountResult));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get token account balance');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get token account balance');
     }
     return res.result;
   }
@@ -15746,7 +15746,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getTokenAccountsByOwner', args);
     const res = superstruct.create(unsafeRes, GetTokenAccountsByOwner);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get token accounts owned by account ${ownerAddress.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get token accounts owned by account ${ownerAddress.toBase58()}`);
     }
     return res.result;
   }
@@ -15771,7 +15771,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getTokenAccountsByOwner', args);
     const res = superstruct.create(unsafeRes, GetParsedTokenAccountsByOwner);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get token accounts owned by account ${ownerAddress.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get token accounts owned by account ${ownerAddress.toBase58()}`);
     }
     return res.result;
   }
@@ -15788,7 +15788,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getLargestAccounts', args);
     const res = superstruct.create(unsafeRes, GetLargestAccountsRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get largest accounts');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get largest accounts');
     }
     return res.result;
   }
@@ -15802,7 +15802,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getTokenLargestAccounts', args);
     const res = superstruct.create(unsafeRes, GetTokenLargestAccountsResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get token largest accounts');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get token largest accounts');
     }
     return res.result;
   }
@@ -15819,7 +15819,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getAccountInfo', args);
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.nullable(AccountInfoResult)));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get info about account ${publicKey.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get info about account ${publicKey.toBase58()}`);
     }
     return res.result;
   }
@@ -15836,7 +15836,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getAccountInfo', args);
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.nullable(ParsedAccountInfoResult)));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get info about account ${publicKey.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get info about account ${publicKey.toBase58()}`);
     }
     return res.result;
   }
@@ -15866,7 +15866,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getMultipleAccounts', args);
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.array(superstruct.nullable(ParsedAccountInfoResult))));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get info for accounts ${keys}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get info for accounts ${keys}`);
     }
     return res.result;
   }
@@ -15884,7 +15884,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getMultipleAccounts', args);
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.array(superstruct.nullable(AccountInfoResult))));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get info for accounts ${keys}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get info for accounts ${keys}`);
     }
     return res.result;
   }
@@ -15912,7 +15912,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getStakeActivation', args);
     const res = superstruct.create(unsafeRes, jsonRpcResult(StakeActivationResult));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get Stake Activation ${publicKey.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get Stake Activation ${publicKey.toBase58()}`);
     }
     return res.result;
   }
@@ -15935,7 +15935,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getProgramAccounts', args);
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.array(KeyedAccountInfoResult)));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get accounts owned by program ${programId.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get accounts owned by program ${programId.toBase58()}`);
     }
     return res.result;
   }
@@ -15954,7 +15954,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getProgramAccounts', args);
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.array(KeyedParsedAccountInfoResult)));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get accounts owned by program ${programId.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get accounts owned by program ${programId.toBase58()}`);
     }
     return res.result;
   }
@@ -16341,7 +16341,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getClusterNodes', []);
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.array(ContactInfoResult)));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get cluster nodes');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get cluster nodes');
     }
     return res.result;
   }
@@ -16354,7 +16354,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getVoteAccounts', args);
     const res = superstruct.create(unsafeRes, GetVoteAccounts);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get vote accounts');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get vote accounts');
     }
     return res.result;
   }
@@ -16371,7 +16371,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getSlot', args);
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.number()));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get slot');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get slot');
     }
     return res.result;
   }
@@ -16388,7 +16388,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getSlotLeader', args);
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.string()));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get slot leader');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get slot leader');
     }
     return res.result;
   }
@@ -16404,7 +16404,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getSlotLeaders', args);
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.array(PublicKeyFromString)));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get slot leaders');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get slot leaders');
     }
     return res.result;
   }
@@ -16436,7 +16436,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getSignatureStatuses', params);
     const res = superstruct.create(unsafeRes, GetSignatureStatusesRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get signature status');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get signature status');
     }
     return res.result;
   }
@@ -16453,7 +16453,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getTransactionCount', args);
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.number()));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get transaction count');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get transaction count');
     }
     return res.result;
   }
@@ -16479,7 +16479,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getInflationGovernor', args);
     const res = superstruct.create(unsafeRes, GetInflationGovernorRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get inflation');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get inflation');
     }
     return res.result;
   }
@@ -16499,7 +16499,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getInflationReward', args);
     const res = superstruct.create(unsafeRes, GetInflationRewardResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get inflation reward');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get inflation reward');
     }
     return res.result;
   }
@@ -16511,7 +16511,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getInflationRate', []);
     const res = superstruct.create(unsafeRes, GetInflationRateRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get inflation rate');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get inflation rate');
     }
     return res.result;
   }
@@ -16528,7 +16528,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getEpochInfo', args);
     const res = superstruct.create(unsafeRes, GetEpochInfoRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get epoch info');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get epoch info');
     }
     return res.result;
   }
@@ -16540,7 +16540,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getEpochSchedule', []);
     const res = superstruct.create(unsafeRes, GetEpochScheduleRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get epoch schedule');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get epoch schedule');
     }
     const epochSchedule = res.result;
     return new EpochSchedule(epochSchedule.slotsPerEpoch, epochSchedule.leaderScheduleSlotOffset, epochSchedule.warmup, epochSchedule.firstNormalEpoch, epochSchedule.firstNormalSlot);
@@ -16554,7 +16554,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getLeaderSchedule', []);
     const res = superstruct.create(unsafeRes, GetLeaderScheduleRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get leader schedule');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get leader schedule');
     }
     return res.result;
   }
@@ -16578,27 +16578,27 @@ class Connection {
    * Fetch a recent blockhash from the cluster, return with context
    * @return {Promise<RpcResponseAndContext<{blockhash: Blockhash, feeCalculator: FeeCalculator}>>}
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getLatestBlockhash} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getLatestBlockhash} instead.
    */
   async getRecentBlockhashAndContext(commitment) {
     const args = this._buildArgs([], commitment);
     const unsafeRes = await this._rpcRequest('getRecentBlockhash', args);
     const res = superstruct.create(unsafeRes, GetRecentBlockhashAndContextRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get recent blockhash');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get recent blockhash');
     }
     return res.result;
   }
 
   /**
-   * Fetch recent performance samples
-   * @return {Promise<Array<PerfSample>>}
+   * Fetch recent performance satples
+   * @return {Promise<Array<PerfSatple>>}
    */
-  async getRecentPerformanceSamples(limit) {
-    const unsafeRes = await this._rpcRequest('getRecentPerformanceSamples', limit ? [limit] : []);
-    const res = superstruct.create(unsafeRes, GetRecentPerformanceSamplesRpcResult);
+  async getRecentPerformanceSatples(limit) {
+    const unsafeRes = await this._rpcRequest('getRecentPerformanceSatples', limit ? [limit] : []);
+    const res = superstruct.create(unsafeRes, GetRecentPerformanceSatplesRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get recent performance samples');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get recent performance satples');
     }
     return res.result;
   }
@@ -16606,14 +16606,14 @@ class Connection {
   /**
    * Fetch the fee calculator for a recent blockhash from the cluster, return with context
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getFeeForMessage} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getFeeForMessage} instead.
    */
   async getFeeCalculatorForBlockhash(blockhash, commitment) {
     const args = this._buildArgs([blockhash], commitment);
     const unsafeRes = await this._rpcRequest('getFeeCalculatorForBlockhash', args);
     const res = superstruct.create(unsafeRes, GetFeeCalculatorRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get fee calculator');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get fee calculator');
     }
     const {
       context,
@@ -16634,7 +16634,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getFeeForMessage', args);
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.nullable(superstruct.number())));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get fee for message');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get fee for message');
     }
     if (res.result === null) {
       throw new Error('invalid blockhash');
@@ -16651,7 +16651,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getRecentPrioritizationFees', args);
     const res = superstruct.create(unsafeRes, GetRecentPrioritizationFeesRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get recent prioritization fees');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get recent prioritization fees');
     }
     return res.result;
   }
@@ -16659,7 +16659,7 @@ class Connection {
    * Fetch a recent blockhash from the cluster
    * @return {Promise<{blockhash: Blockhash, feeCalculator: FeeCalculator}>}
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getLatestBlockhash} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getLatestBlockhash} instead.
    */
   async getRecentBlockhash(commitment) {
     try {
@@ -16696,7 +16696,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getLatestBlockhash', args);
     const res = superstruct.create(unsafeRes, GetLatestBlockhashRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get latest blockhash');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get latest blockhash');
     }
     return res.result;
   }
@@ -16708,7 +16708,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getVersion', []);
     const res = superstruct.create(unsafeRes, jsonRpcResult(VersionResult));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get version');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get version');
     }
     return res.result;
   }
@@ -16720,7 +16720,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getGenesisHash', []);
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.string()));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get genesis hash');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get genesis hash');
     }
     return res.result;
   }
@@ -16788,7 +16788,7 @@ class Connection {
           }
       }
     } catch (e) {
-      throw new SolanaJSONRPCError(e, 'failed to get confirmed block');
+      throw new TrezoaJSONRPCError(e, 'failed to get confirmed block');
     }
   }
 
@@ -16832,7 +16832,7 @@ class Connection {
           }
       }
     } catch (e) {
-      throw new SolanaJSONRPCError(e, 'failed to get block');
+      throw new TrezoaJSONRPCError(e, 'failed to get block');
     }
   }
 
@@ -16860,7 +16860,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getBlockProduction', args);
     const res = superstruct.create(unsafeRes, BlockProductionResponseStruct);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get block production information');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get block production information');
     }
     return res.result;
   }
@@ -16886,7 +16886,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getTransaction', args);
     const res = superstruct.create(unsafeRes, GetTransactionRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get transaction');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get transaction');
     }
     const result = res.result;
     if (!result) return result;
@@ -16911,7 +16911,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getTransaction', args);
     const res = superstruct.create(unsafeRes, GetParsedTransactionRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get transaction');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get transaction');
     }
     return res.result;
   }
@@ -16935,7 +16935,7 @@ class Connection {
     const res = unsafeRes.map(unsafeRes => {
       const res = superstruct.create(unsafeRes, GetParsedTransactionRpcResult);
       if ('error' in res) {
-        throw new SolanaJSONRPCError(res.error, 'failed to get transactions');
+        throw new TrezoaJSONRPCError(res.error, 'failed to get transactions');
       }
       return res.result;
     });
@@ -16973,7 +16973,7 @@ class Connection {
     const res = unsafeRes.map(unsafeRes => {
       const res = superstruct.create(unsafeRes, GetTransactionRpcResult);
       if ('error' in res) {
-        throw new SolanaJSONRPCError(res.error, 'failed to get transactions');
+        throw new TrezoaJSONRPCError(res.error, 'failed to get transactions');
       }
       const result = res.result;
       if (!result) return result;
@@ -16999,7 +16999,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getConfirmedBlock', args);
     const res = superstruct.create(unsafeRes, GetConfirmedBlockRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get confirmed block');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get confirmed block');
     }
     const result = res.result;
     if (!result) {
@@ -17043,7 +17043,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getBlocks', args);
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.array(superstruct.number())));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get blocks');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get blocks');
     }
     return res.result;
   }
@@ -17059,7 +17059,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getBlock', args);
     const res = superstruct.create(unsafeRes, GetBlockSignaturesRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get block');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get block');
     }
     const result = res.result;
     if (!result) {
@@ -17071,7 +17071,7 @@ class Connection {
   /**
    * Fetch a list of Signatures from the cluster for a confirmed block, excluding rewards
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getBlockSignatures} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getBlockSignatures} instead.
    */
   async getConfirmedBlockSignatures(slot, commitment) {
     const args = this._buildArgsAtLeastConfirmed([slot], commitment, undefined, {
@@ -17081,7 +17081,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getConfirmedBlock', args);
     const res = superstruct.create(unsafeRes, GetBlockSignaturesRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get confirmed block');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get confirmed block');
     }
     const result = res.result;
     if (!result) {
@@ -17093,14 +17093,14 @@ class Connection {
   /**
    * Fetch a transaction details for a confirmed transaction
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getTransaction} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getTransaction} instead.
    */
   async getConfirmedTransaction(signature, commitment) {
     const args = this._buildArgsAtLeastConfirmed([signature], commitment);
     const unsafeRes = await this._rpcRequest('getConfirmedTransaction', args);
     const res = superstruct.create(unsafeRes, GetTransactionRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get transaction');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get transaction');
     }
     const result = res.result;
     if (!result) return result;
@@ -17115,14 +17115,14 @@ class Connection {
   /**
    * Fetch parsed transaction details for a confirmed transaction
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getParsedTransaction} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getParsedTransaction} instead.
    */
   async getParsedConfirmedTransaction(signature, commitment) {
     const args = this._buildArgsAtLeastConfirmed([signature], commitment, 'jsonParsed');
     const unsafeRes = await this._rpcRequest('getConfirmedTransaction', args);
     const res = superstruct.create(unsafeRes, GetParsedTransactionRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get confirmed transaction');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get confirmed transaction');
     }
     return res.result;
   }
@@ -17130,7 +17130,7 @@ class Connection {
   /**
    * Fetch parsed transaction details for a batch of confirmed transactions
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getParsedTransactions} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getParsedTransactions} instead.
    */
   async getParsedConfirmedTransactions(signatures, commitment) {
     const batch = signatures.map(signature => {
@@ -17144,7 +17144,7 @@ class Connection {
     const res = unsafeRes.map(unsafeRes => {
       const res = superstruct.create(unsafeRes, GetParsedTransactionRpcResult);
       if ('error' in res) {
-        throw new SolanaJSONRPCError(res.error, 'failed to get confirmed transactions');
+        throw new TrezoaJSONRPCError(res.error, 'failed to get confirmed transactions');
       }
       return res.result;
     });
@@ -17218,7 +17218,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getConfirmedSignaturesForAddress2', args);
     const res = superstruct.create(unsafeRes, GetConfirmedSignaturesForAddress2RpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get confirmed signatures for address');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get confirmed signatures for address');
     }
     return res.result;
   }
@@ -17236,7 +17236,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getSignaturesForAddress', args);
     const res = superstruct.create(unsafeRes, GetSignaturesForAddressRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get signatures for address');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get signatures for address');
     }
     return res.result;
   }
@@ -17289,12 +17289,12 @@ class Connection {
    * Request an allocation of lamports to the specified address
    *
    * ```typescript
-   * import { Connection, PublicKey, LAMPORTS_PER_SOL } from "@solana/web3.js";
+   * import { Connection, PublicKey, LAMPORTS_PER_TRZ } from "@trezoa/web3.js";
    *
    * (async () => {
-   *   const connection = new Connection("https://api.testnet.solana.com", "confirmed");
+   *   const connection = new Connection("https://api.testnet.trezoa.com", "confirmed");
    *   const myAddress = new PublicKey("2nr1bHFT86W9tGnyvmYW4vcHKsQB3sVQfnddasz4kExM");
-   *   const signature = await connection.requestAirdrop(myAddress, LAMPORTS_PER_SOL);
+   *   const signature = await connection.requestAirdrop(myAddress, LAMPORTS_PER_TRZ);
    *   await connection.confirmTransaction(signature);
    * })();
    * ```
@@ -17303,7 +17303,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('requestAirdrop', [to.toBase58(), lamports]);
     const res = superstruct.create(unsafeRes, RequestAirdropRpcResult);
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `airdrop to ${to.toBase58()} failed`);
+      throw new TrezoaJSONRPCError(res.error, `airdrop to ${to.toBase58()} failed`);
     }
     return res.result;
   }
@@ -17368,7 +17368,7 @@ class Connection {
     const unsafeRes = await this._rpcRequest('getStakeMinimumDelegation', args);
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.number()));
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get stake minimum delegation`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get stake minimum delegation`);
     }
     return res.result;
   }
@@ -17632,7 +17632,7 @@ class Connection {
       return;
     }
 
-    // implicit close, prepare subscriptions for auto-reconnect
+    // itplicit close, prepare subscriptions for auto-reconnect
     this._subscriptionCallbacksByServerSubscriptionId = {};
     Object.entries(this._subscriptionsByHash).forEach(([hash, subscription]) => {
       this._setSubscription(hash, {
@@ -17801,7 +17801,7 @@ class Connection {
                  * tear down the subscription here.
                  *
                  * NOTE: There is a proposal to eliminate this special case, here:
-                 * https://github.com/solana-labs/solana/issues/18892
+                 * https://github.com/trezoa-labs/trezoa/issues/18892
                  */
                 this._subscriptionsAutoDisposedByRpc.delete(serverSubscriptionId);
               } else {
@@ -17895,7 +17895,7 @@ class Connection {
    * - A subscription made where the commitment specified is the same
    *   as the default applied to the subscription above.
    *
-   * Example; these two subscriptions must produce the same hash:
+   * Exatple; these two subscriptions must produce the same hash:
    *
    * - An `accountSubscribe` subscription for `'PUBKEY'`
    * - An `accountSubscribe` subscription for `'PUBKEY'` with commitment
@@ -18169,11 +18169,11 @@ class Connection {
        * subscriptions have been disposed in such a way, so that we know
        * whether the client is dealing with a not-yet-processed signature
        * (in which case we must tear down the server subscription) or an
-       * already-processed signature (in which case the client can simply
+       * already-processed signature (in which case the client can sitply
        * clear out the subscription locally without telling the server).
        *
        * NOTE: There is a proposal to eliminate this special case, here:
-       * https://github.com/solana-labs/solana/issues/18892
+       * https://github.com/trezoa-labs/trezoa/issues/18892
        */
       this._subscriptionsAutoDisposedByRpc.add(subscription);
     }
@@ -20254,7 +20254,7 @@ class ValidatorInfo {
 
 const VOTE_PROGRAM_ID = new PublicKey('Vote111111111111111111111111111111111111111');
 /**
- * See https://github.com/solana-labs/solana/blob/8a12ed029cfa38d4a45400916c2463fb82bbec8c/programs/vote_api/src/vote_state.rs#L68-L88
+ * See https://github.com/trezoa-labs/trezoa/blob/8a12ed029cfa38d4a45400916c2463fb82bbec8c/programs/vote_api/src/vote_state.rs#L68-L88
  *
  * @internal
  */
@@ -20352,14 +20352,14 @@ function getPriorVoters({
 
 const endpoint = {
   http: {
-    devnet: 'http://api.devnet.solana.com',
-    testnet: 'http://api.testnet.solana.com',
-    'mainnet-beta': 'http://api.mainnet-beta.solana.com/'
+    devnet: 'http://api.devnet.trezoa.com',
+    testnet: 'http://api.testnet.trezoa.com',
+    'mainnet-beta': 'http://api.mainnet-beta.trezoa.com/'
   },
   https: {
-    devnet: 'https://api.devnet.solana.com',
-    testnet: 'https://api.testnet.solana.com',
-    'mainnet-beta': 'https://api.mainnet-beta.solana.com/'
+    devnet: 'https://api.devnet.trezoa.com',
+    testnet: 'https://api.testnet.trezoa.com',
+    'mainnet-beta': 'https://api.mainnet-beta.trezoa.com/'
   }
 };
 /**
@@ -20426,7 +20426,7 @@ async function sendAndConfirmRawTransaction(connection, rawTransaction, confirma
 /**
  * There are 1-billion lamports in one SOL
  */
-const LAMPORTS_PER_SOL = 1000000000;
+const LAMPORTS_PER_TRZ = 1000000000;
 
 exports.Account = Account;
 exports.AddressLookupTableAccount = AddressLookupTableAccount;
@@ -20446,7 +20446,7 @@ exports.Enum = Enum;
 exports.EpochSchedule = EpochSchedule;
 exports.FeeCalculatorLayout = FeeCalculatorLayout;
 exports.Keypair = Keypair;
-exports.LAMPORTS_PER_SOL = LAMPORTS_PER_SOL;
+exports.LAMPORTS_PER_TRZ = LAMPORTS_PER_TRZ;
 exports.LOOKUP_TABLE_INSTRUCTION_LAYOUTS = LOOKUP_TABLE_INSTRUCTION_LAYOUTS;
 exports.Loader = Loader;
 exports.Lockup = Lockup;
@@ -20475,8 +20475,8 @@ exports.SYSVAR_SLOT_HISTORY_PUBKEY = SYSVAR_SLOT_HISTORY_PUBKEY;
 exports.SYSVAR_STAKE_HISTORY_PUBKEY = SYSVAR_STAKE_HISTORY_PUBKEY;
 exports.Secp256k1Program = Secp256k1Program;
 exports.SendTransactionError = SendTransactionError;
-exports.SolanaJSONRPCError = SolanaJSONRPCError;
-exports.SolanaJSONRPCErrorCode = SolanaJSONRPCErrorCode;
+exports.TrezoaJSONRPCError = TrezoaJSONRPCError;
+exports.TrezoaJSONRPCErrorCode = TrezoaJSONRPCErrorCode;
 exports.StakeAuthorizationLayout = StakeAuthorizationLayout;
 exports.StakeInstruction = StakeInstruction;
 exports.StakeProgram = StakeProgram;
@@ -20664,7 +20664,7 @@ function FetchError(message, type, systemError) {
     this.code = this.errno = systemError.code;
   }
 
-  // hide custom error implementation details from end-users
+  // hide custom error itplementation details from end-users
   Error.captureStackTrace(this, this.constructor);
 }
 
@@ -21678,7 +21678,7 @@ function parseURL(urlStr) {
 		urlStr = new URL(urlStr).toString();
 	}
 
-	// Fallback to old implementation for arbitrary URLs
+	// Fallback to old itplementation for arbitrary URLs
 	return parse_url(urlStr);
 }
 
@@ -21911,7 +21911,7 @@ function AbortError(message) {
   this.type = 'aborted';
   this.message = message;
 
-  // hide custom error implementation details from end-users
+  // hide custom error itplementation details from end-users
   Error.captureStackTrace(this, this.constructor);
 }
 
@@ -22308,7 +22308,7 @@ exports.FetchError = FetchError;
 
 "use strict";
 /**
- * "Client" wraps "ws" or a browser-implemented "WebSocket" library
+ * "Client" wraps "ws" or a browser-itplemented "WebSocket" library
  * according to the environment providing JSON RPC 2.0 support on top.
  * @module Client
  */
@@ -23492,7 +23492,7 @@ const kDone = Symbol('kDone');
 const kRun = Symbol('kRun');
 
 /**
- * A very simple job queue with adjustable concurrency. Adapted from
+ * A very sitple job queue with adjustable concurrency. Adapted from
  * https://github.com/STRML/async-limiter
  */
 class Limiter {
@@ -23574,7 +23574,7 @@ const kError = Symbol('error');
 let zlibLimiter;
 
 /**
- * permessage-deflate implementation.
+ * permessage-deflate itplementation.
  */
 class PerMessageDeflate {
   /**
@@ -24090,7 +24090,7 @@ const GET_DATA = 4;
 const INFLATING = 5;
 
 /**
- * HyBi Receiver implementation.
+ * HyBi Receiver itplementation.
  *
  * @extends Writable
  */
@@ -24138,7 +24138,7 @@ class Receiver extends Writable {
   }
 
   /**
-   * Implements `Writable.prototype._write()`.
+   * Itplements `Writable.prototype._write()`.
    *
    * @param {Buffer} chunk The chunk of data to write
    * @param {String} encoding The character encoding of `chunk`
@@ -24711,7 +24711,7 @@ const kByteLength = Symbol('kByteLength');
 const maskBuffer = Buffer.alloc(4);
 
 /**
- * HyBi Sender implementation.
+ * HyBi Sender itplementation.
  */
 class Sender {
   /**
@@ -25616,7 +25616,7 @@ class WebSocketServer extends EventEmitter {
       clientTracking: true,
       verifyClient: null,
       noServer: false,
-      backlog: null, // use default (511 as implemented in net.js)
+      backlog: null, // use default (511 as itplemented in net.js)
       server: null,
       host: null,
       path: null,
@@ -25872,7 +25872,7 @@ class WebSocketServer extends EventEmitter {
             return abortHandshake(socket, code || 401, message, headers);
           }
 
-          this.completeUpgrade(
+          this.cotpleteUpgrade(
             extensions,
             key,
             protocols,
@@ -25888,7 +25888,7 @@ class WebSocketServer extends EventEmitter {
       if (!this.options.verifyClient(info)) return abortHandshake(socket, 401);
     }
 
-    this.completeUpgrade(extensions, key, protocols, req, socket, head, cb);
+    this.cotpleteUpgrade(extensions, key, protocols, req, socket, head, cb);
   }
 
   /**
@@ -25905,7 +25905,7 @@ class WebSocketServer extends EventEmitter {
    * @throws {Error} If called more than once with the same socket
    * @private
    */
-  completeUpgrade(extensions, key, protocols, req, socket, head, cb) {
+  cotpleteUpgrade(extensions, key, protocols, req, socket, head, cb) {
     //
     // Destroy the socket if the client has already sent a FIN packet.
     //
@@ -26410,7 +26410,7 @@ class WebSocket extends EventEmitter {
     });
 
     //
-    // Specify a timeout for the closing handshake to complete.
+    // Specify a timeout for the closing handshake to cotplete.
     //
     this._closeTimer = setTimeout(
       this._socket.destroy.bind(this._socket),
@@ -27149,7 +27149,7 @@ function abortHandshake(websocket, stream, message) {
     if (stream.socket && !stream.socket.destroyed) {
       //
       // On Node.js >= 14.3.0 `request.abort()` does not destroy the socket if
-      // called after the request completed. See
+      // called after the request cotpleted. See
       // https://github.com/websockets/ws/issues/1869.
       //
       stream.socket.destroy();
@@ -27324,7 +27324,7 @@ function socketOnClose() {
 
   //
   // The close frame might not have been received or the `'end'` event emitted,
-  // for example, if the socket was destroyed due to an error. Ensure that the
+  // for exatple, if the socket was destroyed due to an error. Ensure that the
   // `receiver` stream is closed after writing any remaining buffered data to
   // it. If the readable side of the socket is in flowing mode then there is no
   // buffered data as everything has been already written and `readable.read()`
@@ -28425,7 +28425,7 @@ class SHA2 extends utils_js_1.Hash {
         _assert_js_1.default.output(out, this);
         this.finished = true;
         // Padding
-        // We can avoid allocation of buffer for padding completely if it
+        // We can avoid allocation of buffer for padding cotpletely if it
         // was previously not allocated here. But it won't change performance.
         const { buffer, view, blockLen, isLE } = this;
         let { pos } = this;
@@ -28520,7 +28520,7 @@ const rotlSL = (h, l, s) => (l << s) | (h >>> (32 - s));
 const rotlBH = (h, l, s) => (l << (s - 32)) | (h >>> (64 - s));
 const rotlBL = (h, l, s) => (h << (s - 32)) | (l >>> (64 - s));
 // JS uses 32-bit signed integers for bitwise operations which means we cannot
-// simple take carry out of low bit sum by shift, we need to use division.
+// sitple take carry out of low bit sum by shift, we need to use division.
 // Removing "export" has 5% perf penalty -_-
 function add(Ah, Al, Bh, Bl) {
     const l = (Al >>> 0) + (Bl >>> 0);
@@ -29235,7 +29235,7 @@ if (!exports.isLE)
     throw new Error('Non little-endian hardware is not supported');
 const hexes = Array.from({ length: 256 }, (v, i) => i.toString(16).padStart(2, '0'));
 /**
- * @example bytesToHex(Uint8Array.from([0xde, 0xad, 0xbe, 0xef]))
+ * @exatple bytesToHex(Uint8Array.from([0xde, 0xad, 0xbe, 0xef]))
  */
 function bytesToHex(uint8a) {
     // pre-caching improves the speed 6x
@@ -29249,7 +29249,7 @@ function bytesToHex(uint8a) {
 }
 exports.bytesToHex = bytesToHex;
 /**
- * @example hexToBytes('deadbeef')
+ * @exatple hexToBytes('deadbeef')
  */
 function hexToBytes(hex) {
     if (typeof hex !== 'string') {
@@ -29304,7 +29304,7 @@ function toBytes(data) {
 exports.toBytes = toBytes;
 /**
  * Concats Uint8Array-s into one; like `Buffer.concat([buf1, buf2])`
- * @example concatBytes(buf1, buf2)
+ * @exatple concatBytes(buf1, buf2)
  */
 function concatBytes(...arrays) {
     if (!arrays.every((a) => a instanceof Uint8Array))
@@ -29321,7 +29321,7 @@ function concatBytes(...arrays) {
     return result;
 }
 exports.concatBytes = concatBytes;
-// For runtime check if class implements interface
+// For runtime check if class itplements interface
 class Hash {
     // Safe version that clones internal state
     clone() {
@@ -30590,7 +30590,7 @@ Object.defineProperties(exports.utils, {
  * all copies or substantial portions of the Software.
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * ITPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
  * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
@@ -31515,7 +31515,7 @@ class Sequence extends Layout {
         }
         return rv;
     }
-    /** Implement {@link Layout#encode|encode} for {@link Sequence}.
+    /** Itplement {@link Layout#encode|encode} for {@link Sequence}.
      *
      * **NOTE** If `src` is shorter than {@link Sequence#count|count} then
      * the unused space in the buffer is left unchanged.  If `src` is
@@ -31651,7 +31651,7 @@ class Structure extends Layout {
         }
         return dest;
     }
-    /** Implement {@link Layout#encode|encode} for {@link Structure}.
+    /** Itplement {@link Layout#encode|encode} for {@link Structure}.
      *
      * If `src` is missing a property for a member with a defined {@link
      * Layout#property|property} the corresponding region of the buffer is
@@ -31768,14 +31768,14 @@ class UnionDiscriminator {
     }
     /** Analog to {@link Layout#decode|Layout decode} for union discriminators.
      *
-     * The implementation of this method need not reference the buffer if
+     * The itplementation of this method need not reference the buffer if
      * variant information is available through other means. */
     decode(b, offset) {
         throw new Error('UnionDiscriminator is abstract');
     }
     /** Analog to {@link Layout#decode|Layout encode} for union discriminators.
      *
-     * The implementation of this method need not store the value if
+     * The itplementation of this method need not store the value if
      * variant information is maintained through other means. */
     encode(src, b, offset) {
         throw new Error('UnionDiscriminator is abstract');
@@ -31978,7 +31978,7 @@ class Union extends Layout {
         this.getSourceVariant = function (src) {
             return boundGetSourceVariant(src);
         };
-        /** Function to override the implementation of {@link
+        /** Function to override the itplementation of {@link
          * Union#getSourceVariant|getSourceVariant}.
          *
          * Use this if the desired variant cannot be identified using the
@@ -32061,7 +32061,7 @@ class Union extends Layout {
         }
         throw new Error('unable to infer src variant');
     }
-    /** Implement {@link Layout#decode|decode} for {@link Union}.
+    /** Itplement {@link Layout#decode|decode} for {@link Union}.
      *
      * If the variant is {@link Union#addVariant|registered} the return
      * value is an instance of that variant, with no explicit
@@ -32089,7 +32089,7 @@ class Union extends Layout {
         }
         return dest;
     }
-    /** Implement {@link Layout#encode|encode} for {@link Union}.
+    /** Itplement {@link Layout#encode|encode} for {@link Union}.
      *
      * This API assumes the `src` object is consistent with the union's
      * {@link Union#defaultLayout|default layout}.  To encode variants
@@ -32304,7 +32304,7 @@ class VariantLayout extends Layout {
 }
 exports.VariantLayout = VariantLayout;
 /** JavaScript chose to define bitwise operations as operating on
- * signed 32-bit values in 2's complement form, meaning any integer
+ * signed 32-bit values in 2's cotplement form, meaning any integer
  * with bit 31 set is going to look negative.  For right shifts that's
  * not a problem, because `>>>` is a logical shift, but for every
  * other bitwise operator we have to compensate for possible negative
@@ -32322,7 +32322,7 @@ function fixBitwiseResult(v) {
  *
  * This is a container element; within it there are {@link BitField}
  * instances that provide the extracted properties.  The container
- * simply defines the aggregate representation and its bit ordering.
+ * sitply defines the aggregate representation and its bit ordering.
  * The representation is an object containing properties with numeric
  * or {@link Boolean} values.
  *
@@ -32404,7 +32404,7 @@ class BitStructure extends Layout {
         }
         return dest;
     }
-    /** Implement {@link Layout#encode|encode} for {@link BitStructure}.
+    /** Itplement {@link Layout#encode|encode} for {@link BitStructure}.
      *
      * If `src` is missing a property for a member with a defined {@link
      * Layout#property|property} the corresponding region of the packed
@@ -32657,7 +32657,7 @@ class Blob extends Layout {
         }
         return uint8ArrayToBuffer(b).slice(offset, offset + span);
     }
-    /** Implement {@link Layout#encode|encode} for {@link Blob}.
+    /** Itplement {@link Layout#encode|encode} for {@link Blob}.
      *
      * **NOTE** If {@link Layout#count|count} is an instance of {@link
      * ExternalLayout} then the length of `src` will be encoded as the
@@ -32735,11 +32735,11 @@ class CString extends Layout {
 }
 exports.CString = CString;
 /**
- * Contain a UTF8 string with implicit length.
+ * Contain a UTF8 string with itplicit length.
  *
  * *Factory*: {@link module:Layout.utf8|utf8}
  *
- * **NOTE** Because the length is implicit in the size of the buffer
+ * **NOTE** Because the length is itplicit in the size of the buffer
  * this layout should be used only in isolation, or in a situation
  * where the length can be expressed by operating on a slice of the
  * containing buffer.
@@ -32816,9 +32816,9 @@ exports.UTF8 = UTF8;
  * Contain a constant value.
  *
  * This layout may be used in cases where a JavaScript value can be
- * inferred without an expression in the binary encoding.  An example
+ * inferred without an expression in the binary encoding.  An exatple
  * would be a {@link VariantLayout|variant layout} where the content
- * is implied by the union {@link Union#discriminator|discriminator}.
+ * is itplied by the union {@link Union#discriminator|discriminator}.
  *
  * @param {Object|Number|String} value - initializer for {@link
  * Constant#value|value}.  If the value is an object (or array) and
@@ -33059,7 +33059,7 @@ function requireInherits_browser () {
 	if (hasRequiredInherits_browser) return inherits_browser.exports;
 	hasRequiredInherits_browser = 1;
 	if (typeof Object.create === 'function') {
-	  // implementation from standard node.js 'util' module
+	  // itplementation from standard node.js 'util' module
 	  inherits_browser.exports = function inherits(ctor, superCtor) {
 	    if (superCtor) {
 	      ctor.super_ = superCtor;
@@ -34335,7 +34335,7 @@ function _checkNormalize() {
             throw new Error("missing " + missing.join(", "));
         }
         if (String.fromCharCode(0xe9).normalize("NFD") !== String.fromCharCode(0x65, 0x0301)) {
-            throw new Error("broken implementation");
+            throw new Error("broken itplementation");
         }
     }
     catch (error) {
@@ -34358,8 +34358,8 @@ var ErrorCode;
     // Generic Errors
     // Unknown Error
     ErrorCode["UNKNOWN_ERROR"] = "UNKNOWN_ERROR";
-    // Not Implemented
-    ErrorCode["NOT_IMPLEMENTED"] = "NOT_IMPLEMENTED";
+    // Not Itplemented
+    ErrorCode["NOT_ITPLEMENTED"] = "NOT_ITPLEMENTED";
     // Unsupported Operation
     //   - operation
     ErrorCode["UNSUPPORTED_OPERATION"] = "UNSUPPORTED_OPERATION";
@@ -35127,7 +35127,7 @@ Object.defineProperty(TransactionExpiredBlockheightExceededError.prototype, 'nam
 });
 class TransactionExpiredTimeoutError extends Error {
   constructor(signature, timeoutSeconds) {
-    super(`Transaction was not confirmed in ${timeoutSeconds.toFixed(2)} seconds. It is ` + 'unknown if it succeeded or failed. Check signature ' + `${signature} using the Solana Explorer or CLI tools.`);
+    super(`Transaction was not confirmed in ${timeoutSeconds.toFixed(2)} seconds. It is ` + 'unknown if it succeeded or failed. Check signature ' + `${signature} using the Trezoa Explorer or CLI tools.`);
     this.signature = void 0;
     this.signature = signature;
   }
@@ -35622,7 +35622,7 @@ class Transaction {
     if (this.feePayer) {
       feePayer = this.feePayer;
     } else if (this.signatures.length > 0 && this.signatures[0].publicKey) {
-      // Use implicit fee payer
+      // Use itplicit fee payer
       feePayer = this.signatures[0].publicKey;
     } else {
       throw new Error('Transaction fee payer required');
@@ -35962,7 +35962,7 @@ class Transaction {
     this.signatures[index].signature = buffer.Buffer.from(signature);
   }
   /**
-   * Verify signatures of a complete, signed Transaction
+   * Verify signatures of a cotplete, signed Transaction
    */
 
 
@@ -36213,7 +36213,7 @@ function decodeData$1(type, buffer) {
 }
 
 /**
- * https://github.com/solana-labs/solana/blob/90bedd7e067b5b8f3ddbb45da00a4e9cabb22c62/sdk/src/fee_calculator.rs#L7-L11
+ * https://github.com/trezoa-labs/trezoa/blob/90bedd7e067b5b8f3ddbb45da00a4e9cabb22c62/sdk/src/fee_calculator.rs#L7-L11
  *
  * @internal
  */
@@ -36222,11 +36222,11 @@ const FeeCalculatorLayout = BufferLayout__namespace.nu64('lamportsPerSignature')
 /**
  * Calculator for transaction fees.
  *
- * @deprecated Deprecated since Solana v1.8.0.
+ * @deprecated Deprecated since Trezoa v1.8.0.
  */
 
 /**
- * See https://github.com/solana-labs/solana/blob/0ea2843ec9cdc517572b8e62c959f41b55cf4453/sdk/src/nonce_state.rs#L29-L32
+ * See https://github.com/trezoa-labs/trezoa/blob/0ea2843ec9cdc517572b8e62c959f41b55cf4453/sdk/src/nonce_state.rs#L29-L32
  *
  * @internal
  */
@@ -37144,7 +37144,7 @@ class Loader {
         commitment: 'confirmed'
       })); // Delay between sends in an attempt to reduce rate limit errors
 
-      if (connection._rpcEndpoint.includes('solana.com')) {
+      if (connection._rpcEndpoint.includes('trezoa.com')) {
         const REQUESTS_PER_SECOND = 4;
         await sleep(1000 / REQUESTS_PER_SECOND);
       }
@@ -37371,7 +37371,7 @@ function nextPowerOfTwo(n) {
 }
 /**
  * Epoch schedule
- * (see https://docs.solana.com/terminology#epoch)
+ * (see https://docs.trezoa.com/terminology#epoch)
  * Can be retrieved with the {@link connection.getEpochSchedule} method
  */
 
@@ -37450,7 +37450,7 @@ class SendTransactionError extends Error {
 } // Keep in sync with client/src/rpc_custom_errors.rs
 // Typescript `enums` thwart tree-shaking. See https://bargsten.org/jsts/enums/
 
-const SolanaJSONRPCErrorCode = {
+const TrezoaJSONRPCErrorCode = {
   JSON_RPC_SERVER_ERROR_BLOCK_CLEANED_UP: -32001,
   JSON_RPC_SERVER_ERROR_SEND_TRANSACTION_PREFLIGHT_FAILURE: -32002,
   JSON_RPC_SERVER_ERROR_TRANSACTION_SIGNATURE_VERIFICATION_FAILURE: -32003,
@@ -37468,7 +37468,7 @@ const SolanaJSONRPCErrorCode = {
   JSON_RPC_SERVER_ERROR_UNSUPPORTED_TRANSACTION_VERSION: -32015,
   JSON_RPC_SERVER_ERROR_MIN_CONTEXT_SLOT_NOT_REACHED: -32016
 };
-class SolanaJSONRPCError extends Error {
+class TrezoaJSONRPCError extends Error {
   constructor({
     code,
     message,
@@ -37479,12 +37479,12 @@ class SolanaJSONRPCError extends Error {
     this.data = void 0;
     this.code = code;
     this.data = data;
-    this.name = 'SolanaJSONRPCError';
+    this.name = 'TrezoaJSONRPCError';
   }
 
 }
 
-async function fetchImpl (input, init) {
+async function fetchItpl (input, init) {
   const processedInput = typeof input === 'string' && input.slice(0, 2) === '//' ? 'https:' + input : input;
   return await nodeFetch__namespace.default(processedInput, init);
 }
@@ -37584,7 +37584,7 @@ function makeWebsocketUrl(endpoint) {
   url.protocol = useHttps ? 'wss:' : 'ws:';
   url.host = ''; // Only shift the port by +1 as a convention for ws(s) only if given endpoint
   // is explictly specifying the endpoint port (HTTP-based RPC), assuming
-  // we're directly trying to connect to solana-validator's ws listening port.
+  // we're directly trying to connect to trezoa-validator's ws listening port.
   // When the endpoint omits the port, we're connecting to the protocol
   // default ports: http(80) or https(443) and it's assumed we're behind a reverse
   // proxy which manages WebSocket upgrade and backend port redirection.
@@ -37748,7 +37748,7 @@ const GetEpochScheduleResult = superstruct.type({
 });
 /**
  * Leader schedule
- * (see https://docs.solana.com/terminology#leader-schedule)
+ * (see https://docs.trezoa.com/terminology#leader-schedule)
  */
 
 const GetLeaderScheduleResult = superstruct.record(superstruct.string(), superstruct.array(superstruct.number()));
@@ -37774,7 +37774,7 @@ const SignatureReceivedResult = superstruct.literal('receivedSignature');
  */
 
 const VersionResult = superstruct.type({
-  'solana-core': superstruct.string(),
+  'trezoa-core': superstruct.string(),
   'feature-set': superstruct.optional(superstruct.number())
 });
 const SimulatedTransactionResponseStruct = jsonRpcResultAndContext(superstruct.type({
@@ -37805,11 +37805,11 @@ const BlockProductionResponseStruct = jsonRpcResultAndContext(superstruct.type({
   })
 }));
 /**
- * A performance sample
+ * A performance satple
  */
 
 function createRpcClient(url, useHttps, httpHeaders, customFetch, fetchMiddleware, disableRetryOnRateLimit) {
-  const fetch = customFetch ? customFetch : fetchImpl;
+  const fetch = customFetch ? customFetch : fetchItpl;
   let agentManager;
 
   {
@@ -38153,7 +38153,7 @@ const SlotNotificationResult = superstruct.type({
  * Slot updates which can be used for tracking the live progress of a cluster.
  * - `"firstShredReceived"`: connected node received the first shred of a block.
  * Indicates that a new block that is being produced.
- * - `"completed"`: connected node has received all shreds of a block. Indicates
+ * - `"cotpleted"`: connected node has received all shreds of a block. Indicates
  * a block was recently produced.
  * - `"optimisticConfirmation"`: block was optimistically confirmed by the
  * cluster. It is not guaranteed that an optimistic confirmation notification
@@ -38168,7 +38168,7 @@ const SlotNotificationResult = superstruct.type({
  * @internal
  */
 const SlotUpdateResult = superstruct.union([superstruct.type({
-  type: superstruct.union([superstruct.literal('firstShredReceived'), superstruct.literal('completed'), superstruct.literal('optimisticConfirmation'), superstruct.literal('root')]),
+  type: superstruct.union([superstruct.literal('firstShredReceived'), superstruct.literal('cotpleted'), superstruct.literal('optimisticConfirmation'), superstruct.literal('root')]),
   slot: superstruct.number(),
   timestamp: superstruct.number()
 }), superstruct.type({
@@ -38392,7 +38392,7 @@ const GetBlockRpcResult = jsonRpcResult(superstruct.nullable(superstruct.type({
 /**
  * Expected JSON RPC response for the "getConfirmedBlock" message
  *
- * @deprecated Deprecated since Solana v1.8.0. Please use {@link GetBlockRpcResult} instead.
+ * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link GetBlockRpcResult} instead.
  */
 
 const GetConfirmedBlockRpcResult = jsonRpcResult(superstruct.nullable(superstruct.type({
@@ -38445,7 +38445,7 @@ const GetParsedTransactionRpcResult = jsonRpcResult(superstruct.nullable(superst
 /**
  * Expected JSON RPC response for the "getRecentBlockhash" message
  *
- * @deprecated Deprecated since Solana v1.8.0. Please use {@link GetLatestBlockhashRpcResult} instead.
+ * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link GetLatestBlockhashRpcResult} instead.
  */
 
 const GetRecentBlockhashAndContextRpcResult = jsonRpcResultAndContext(superstruct.type({
@@ -38462,17 +38462,17 @@ const GetLatestBlockhashRpcResult = jsonRpcResultAndContext(superstruct.type({
   blockhash: superstruct.string(),
   lastValidBlockHeight: superstruct.number()
 }));
-const PerfSampleResult = superstruct.type({
+const PerfSatpleResult = superstruct.type({
   slot: superstruct.number(),
   numTransactions: superstruct.number(),
   numSlots: superstruct.number(),
-  samplePeriodSecs: superstruct.number()
+  satplePeriodSecs: superstruct.number()
 });
 /*
- * Expected JSON RPC response for "getRecentPerformanceSamples" message
+ * Expected JSON RPC response for "getRecentPerformanceSatples" message
  */
 
-const GetRecentPerformanceSamplesRpcResult = jsonRpcResult(superstruct.array(PerfSampleResult));
+const GetRecentPerformanceSatplesRpcResult = jsonRpcResult(superstruct.array(PerfSatpleResult));
 /**
  * Expected JSON RPC response for the "getFeeCalculatorForBlockhash" message
  */
@@ -38521,7 +38521,7 @@ const LogsNotificationResult = superstruct.type({
 
 /** @internal */
 const COMMON_HTTP_HEADERS = {
-  'solana-client': `js/${(_process$env$npm_pack = "0.0.0-development") !== null && _process$env$npm_pack !== void 0 ? _process$env$npm_pack : 'UNKNOWN'}`
+  'trezoa-client': `js/${(_process$env$npm_pack = "0.0.0-development") !== null && _process$env$npm_pack !== void 0 ? _process$env$npm_pack : 'UNKNOWN'}`
 };
 /**
  * A connection to a fullnode JSON RPC endpoint
@@ -38579,11 +38579,11 @@ class Connection {
    * subscriptions have been disposed in such a way, so that we know
    * whether the client is dealing with a not-yet-processed signature
    * (in which case we must tear down the server subscription) or an
-   * already-processed signature (in which case the client can simply
+   * already-processed signature (in which case the client can sitply
    * clear out the subscription locally without telling the server).
    *
    * NOTE: There is a proposal to eliminate this special case, here:
-   * https://github.com/solana-labs/solana/issues/18892
+   * https://github.com/trezoa-labs/trezoa/issues/18892
    */
 
   /** @internal */
@@ -38706,7 +38706,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.number()));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get balance for ${publicKey.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get balance for ${publicKey.toBase58()}`);
     }
 
     return res.result;
@@ -38731,7 +38731,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.nullable(superstruct.number())));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get block time for slot ${slot}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get block time for slot ${slot}`);
     }
 
     return res.result;
@@ -38747,7 +38747,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.number()));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get minimum ledger slot');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get minimum ledger slot');
     }
 
     return res.result;
@@ -38762,7 +38762,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, SlotRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get first available block');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get first available block');
     }
 
     return res.result;
@@ -38793,7 +38793,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetSupplyRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get supply');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get supply');
     }
 
     return res.result;
@@ -38810,7 +38810,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(TokenAmountResult));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get token supply');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get token supply');
     }
 
     return res.result;
@@ -38827,7 +38827,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(TokenAmountResult));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get token account balance');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get token account balance');
     }
 
     return res.result;
@@ -38862,7 +38862,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetTokenAccountsByOwner);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get token accounts owned by account ${ownerAddress.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get token accounts owned by account ${ownerAddress.toBase58()}`);
     }
 
     return res.result;
@@ -38893,7 +38893,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetParsedTokenAccountsByOwner);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get token accounts owned by account ${ownerAddress.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get token accounts owned by account ${ownerAddress.toBase58()}`);
     }
 
     return res.result;
@@ -38912,7 +38912,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetLargestAccountsRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get largest accounts');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get largest accounts');
     }
 
     return res.result;
@@ -38930,7 +38930,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetTokenLargestAccountsResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get token largest accounts');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get token largest accounts');
     }
 
     return res.result;
@@ -38952,7 +38952,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.nullable(AccountInfoResult)));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get info about account ${publicKey.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get info about account ${publicKey.toBase58()}`);
     }
 
     return res.result;
@@ -38974,7 +38974,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.nullable(ParsedAccountInfoResult)));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get info about account ${publicKey.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get info about account ${publicKey.toBase58()}`);
     }
 
     return res.result;
@@ -39010,7 +39010,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.array(superstruct.nullable(AccountInfoResult))));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get info for accounts ${keys}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get info for accounts ${keys}`);
     }
 
     return res.result;
@@ -39045,7 +39045,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(StakeActivationResult));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get Stake Activation ${publicKey.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get Stake Activation ${publicKey.toBase58()}`);
     }
 
     return res.result;
@@ -39073,7 +39073,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.array(KeyedAccountInfoResult)));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get accounts owned by program ${programId.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get accounts owned by program ${programId.toBase58()}`);
     }
 
     return res.result;
@@ -39097,7 +39097,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.array(KeyedParsedAccountInfoResult)));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get accounts owned by program ${programId.toBase58()}`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get accounts owned by program ${programId.toBase58()}`);
     }
 
     return res.result;
@@ -39230,7 +39230,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.array(ContactInfoResult)));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get cluster nodes');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get cluster nodes');
     }
 
     return res.result;
@@ -39247,7 +39247,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetVoteAccounts);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get vote accounts');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get vote accounts');
     }
 
     return res.result;
@@ -39271,7 +39271,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.number()));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get slot');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get slot');
     }
 
     return res.result;
@@ -39295,7 +39295,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.string()));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get slot leader');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get slot leader');
     }
 
     return res.result;
@@ -39314,7 +39314,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.array(PublicKeyFromString)));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get slot leaders');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get slot leaders');
     }
 
     return res.result;
@@ -39352,7 +39352,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetSignatureStatusesRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get signature status');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get signature status');
     }
 
     return res.result;
@@ -39376,7 +39376,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.number()));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get transaction count');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get transaction count');
     }
 
     return res.result;
@@ -39407,7 +39407,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetInflationGovernorRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get inflation');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get inflation');
     }
 
     return res.result;
@@ -39433,7 +39433,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetInflationRewardResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get inflation reward');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get inflation reward');
     }
 
     return res.result;
@@ -39457,7 +39457,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetEpochInfoRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get epoch info');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get epoch info');
     }
 
     return res.result;
@@ -39472,7 +39472,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetEpochScheduleRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get epoch schedule');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get epoch schedule');
     }
 
     const epochSchedule = res.result;
@@ -39489,7 +39489,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetLeaderScheduleRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get leader schedule');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get leader schedule');
     }
 
     return res.result;
@@ -39517,7 +39517,7 @@ class Connection {
    * Fetch a recent blockhash from the cluster, return with context
    * @return {Promise<RpcResponseAndContext<{blockhash: Blockhash, feeCalculator: FeeCalculator}>>}
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getLatestBlockhash} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getLatestBlockhash} instead.
    */
 
 
@@ -39528,23 +39528,23 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetRecentBlockhashAndContextRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get recent blockhash');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get recent blockhash');
     }
 
     return res.result;
   }
   /**
-   * Fetch recent performance samples
-   * @return {Promise<Array<PerfSample>>}
+   * Fetch recent performance satples
+   * @return {Promise<Array<PerfSatple>>}
    */
 
 
-  async getRecentPerformanceSamples(limit) {
-    const unsafeRes = await this._rpcRequest('getRecentPerformanceSamples', limit ? [limit] : []);
-    const res = superstruct.create(unsafeRes, GetRecentPerformanceSamplesRpcResult);
+  async getRecentPerformanceSatples(limit) {
+    const unsafeRes = await this._rpcRequest('getRecentPerformanceSatples', limit ? [limit] : []);
+    const res = superstruct.create(unsafeRes, GetRecentPerformanceSatplesRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get recent performance samples');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get recent performance satples');
     }
 
     return res.result;
@@ -39552,7 +39552,7 @@ class Connection {
   /**
    * Fetch the fee calculator for a recent blockhash from the cluster, return with context
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getFeeForMessage} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getFeeForMessage} instead.
    */
 
 
@@ -39563,7 +39563,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetFeeCalculatorRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get fee calculator');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get fee calculator');
     }
 
     const {
@@ -39589,7 +39589,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.nullable(superstruct.number())));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get slot');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get slot');
     }
 
     if (res.result === null) {
@@ -39602,7 +39602,7 @@ class Connection {
    * Fetch a recent blockhash from the cluster
    * @return {Promise<{blockhash: Blockhash, feeCalculator: FeeCalculator}>}
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getLatestBlockhash} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getLatestBlockhash} instead.
    */
 
 
@@ -39648,7 +39648,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetLatestBlockhashRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get latest blockhash');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get latest blockhash');
     }
 
     return res.result;
@@ -39663,7 +39663,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(VersionResult));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get version');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get version');
     }
 
     return res.result;
@@ -39678,7 +39678,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.string()));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get genesis hash');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get genesis hash');
     }
 
     return res.result;
@@ -39702,7 +39702,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetBlockRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get confirmed block');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get confirmed block');
     }
 
     const result = res.result;
@@ -39741,7 +39741,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.number()));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get block height information');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get block height information');
     }
 
     return res.result;
@@ -39772,7 +39772,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, BlockProductionResponseStruct);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get block production information');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get block production information');
     }
 
     return res.result;
@@ -39796,7 +39796,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetTransactionRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get transaction');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get transaction');
     }
 
     const result = res.result;
@@ -39824,7 +39824,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetParsedTransactionRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get transaction');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get transaction');
     }
 
     return res.result;
@@ -39852,7 +39852,7 @@ class Connection {
       const res = superstruct.create(unsafeRes, GetParsedTransactionRpcResult);
 
       if ('error' in res) {
-        throw new SolanaJSONRPCError(res.error, 'failed to get transactions');
+        throw new TrezoaJSONRPCError(res.error, 'failed to get transactions');
       }
 
       return res.result;
@@ -39885,7 +39885,7 @@ class Connection {
       const res = superstruct.create(unsafeRes, GetTransactionRpcResult);
 
       if ('error' in res) {
-        throw new SolanaJSONRPCError(res.error, 'failed to get transactions');
+        throw new TrezoaJSONRPCError(res.error, 'failed to get transactions');
       }
 
       const result = res.result;
@@ -39913,7 +39913,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetConfirmedBlockRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get confirmed block');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get confirmed block');
     }
 
     const result = res.result;
@@ -39960,7 +39960,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResult(superstruct.array(superstruct.number())));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get blocks');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get blocks');
     }
 
     return res.result;
@@ -39980,7 +39980,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetBlockSignaturesRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get block');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get block');
     }
 
     const result = res.result;
@@ -39994,7 +39994,7 @@ class Connection {
   /**
    * Fetch a list of Signatures from the cluster for a confirmed block, excluding rewards
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getBlockSignatures} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getBlockSignatures} instead.
    */
 
 
@@ -40008,7 +40008,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetBlockSignaturesRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get confirmed block');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get confirmed block');
     }
 
     const result = res.result;
@@ -40022,7 +40022,7 @@ class Connection {
   /**
    * Fetch a transaction details for a confirmed transaction
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getTransaction} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getTransaction} instead.
    */
 
 
@@ -40033,7 +40033,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetTransactionRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get transaction');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get transaction');
     }
 
     const result = res.result;
@@ -40047,7 +40047,7 @@ class Connection {
   /**
    * Fetch parsed transaction details for a confirmed transaction
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getParsedTransaction} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getParsedTransaction} instead.
    */
 
 
@@ -40058,7 +40058,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetParsedTransactionRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get confirmed transaction');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get confirmed transaction');
     }
 
     return res.result;
@@ -40066,7 +40066,7 @@ class Connection {
   /**
    * Fetch parsed transaction details for a batch of confirmed transactions
    *
-   * @deprecated Deprecated since Solana v1.8.0. Please use {@link getParsedTransactions} instead.
+   * @deprecated Deprecated since Trezoa v1.8.0. Please use {@link getParsedTransactions} instead.
    */
 
 
@@ -40084,7 +40084,7 @@ class Connection {
       const res = superstruct.create(unsafeRes, GetParsedTransactionRpcResult);
 
       if ('error' in res) {
-        throw new SolanaJSONRPCError(res.error, 'failed to get confirmed transactions');
+        throw new TrezoaJSONRPCError(res.error, 'failed to get confirmed transactions');
       }
 
       return res.result;
@@ -40173,7 +40173,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetConfirmedSignaturesForAddress2RpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get confirmed signatures for address');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get confirmed signatures for address');
     }
 
     return res.result;
@@ -40195,7 +40195,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, GetSignaturesForAddressRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, 'failed to get signatures for address');
+      throw new TrezoaJSONRPCError(res.error, 'failed to get signatures for address');
     }
 
     return res.result;
@@ -40255,12 +40255,12 @@ class Connection {
    * Request an allocation of lamports to the specified address
    *
    * ```typescript
-   * import { Connection, PublicKey, LAMPORTS_PER_SOL } from "@solana/web3.js";
+   * import { Connection, PublicKey, LAMPORTS_PER_TRZ } from "@trezoa/web3.js";
    *
    * (async () => {
-   *   const connection = new Connection("https://api.testnet.solana.com", "confirmed");
+   *   const connection = new Connection("https://api.testnet.trezoa.com", "confirmed");
    *   const myAddress = new PublicKey("2nr1bHFT86W9tGnyvmYW4vcHKsQB3sVQfnddasz4kExM");
-   *   const signature = await connection.requestAirdrop(myAddress, LAMPORTS_PER_SOL);
+   *   const signature = await connection.requestAirdrop(myAddress, LAMPORTS_PER_TRZ);
    *   await connection.confirmTransaction(signature);
    * })();
    * ```
@@ -40272,7 +40272,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, RequestAirdropRpcResult);
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `airdrop to ${to.toBase58()} failed`);
+      throw new TrezoaJSONRPCError(res.error, `airdrop to ${to.toBase58()} failed`);
     }
 
     return res.result;
@@ -40352,7 +40352,7 @@ class Connection {
     const res = superstruct.create(unsafeRes, jsonRpcResultAndContext(superstruct.number()));
 
     if ('error' in res) {
-      throw new SolanaJSONRPCError(res.error, `failed to get stake minimum delegation`);
+      throw new TrezoaJSONRPCError(res.error, `failed to get stake minimum delegation`);
     }
 
     return res.result;
@@ -40603,7 +40603,7 @@ class Connection {
       this._updateSubscriptions();
 
       return;
-    } // implicit close, prepare subscriptions for auto-reconnect
+    } // itplicit close, prepare subscriptions for auto-reconnect
 
 
     this._subscriptionCallbacksByServerSubscriptionId = {};
@@ -40750,7 +40750,7 @@ class Connection {
                  * tear down the subscription here.
                  *
                  * NOTE: There is a proposal to eliminate this special case, here:
-                 * https://github.com/solana-labs/solana/issues/18892
+                 * https://github.com/trezoa-labs/trezoa/issues/18892
                  */
                 this._subscriptionsAutoDisposedByRpc.delete(serverSubscriptionId);
               } else {
@@ -40847,7 +40847,7 @@ class Connection {
    * - A subscription made where the commitment specified is the same
    *   as the default applied to the subscription above.
    *
-   * Example; these two subscriptions must produce the same hash:
+   * Exatple; these two subscriptions must produce the same hash:
    *
    * - An `accountSubscribe` subscription for `'PUBKEY'`
    * - An `accountSubscribe` subscription for `'PUBKEY'` with commitment
@@ -41161,11 +41161,11 @@ class Connection {
        * subscriptions have been disposed in such a way, so that we know
        * whether the client is dealing with a not-yet-processed signature
        * (in which case we must tear down the server subscription) or an
-       * already-processed signature (in which case the client can simply
+       * already-processed signature (in which case the client can sitply
        * clear out the subscription locally without telling the server).
        *
        * NOTE: There is a proposal to eliminate this special case, here:
-       * https://github.com/solana-labs/solana/issues/18892
+       * https://github.com/trezoa-labs/trezoa/issues/18892
        */
       this._subscriptionsAutoDisposedByRpc.add(subscription);
     }
@@ -41353,7 +41353,7 @@ class Keypair {
 
     if (!options || !options.skipValidation) {
       const encoder = new TextEncoder();
-      const signData = encoder.encode('@solana/web3.js-validation-v1');
+      const signData = encoder.encode('@trezoa/web3.js-validation-v1');
       const signature = nacl__default["default"].sign.detached(signData, keypair.secretKey);
 
       if (!nacl__default["default"].sign.detached.verify(signData, signature, keypair.publicKey)) {
@@ -43268,7 +43268,7 @@ class ValidatorInfo {
 const VOTE_PROGRAM_ID = new PublicKey('Vote111111111111111111111111111111111111111');
 
 /**
- * See https://github.com/solana-labs/solana/blob/8a12ed029cfa38d4a45400916c2463fb82bbec8c/programs/vote_api/src/vote_state.rs#L68-L88
+ * See https://github.com/trezoa-labs/trezoa/blob/8a12ed029cfa38d4a45400916c2463fb82bbec8c/programs/vote_api/src/vote_state.rs#L68-L88
  *
  * @internal
  */
@@ -43372,14 +43372,14 @@ function getPriorVoters({
 
 const endpoint = {
   http: {
-    devnet: 'http://api.devnet.solana.com',
-    testnet: 'http://api.testnet.solana.com',
-    'mainnet-beta': 'http://api.mainnet-beta.solana.com/'
+    devnet: 'http://api.devnet.trezoa.com',
+    testnet: 'http://api.testnet.trezoa.com',
+    'mainnet-beta': 'http://api.mainnet-beta.trezoa.com/'
   },
   https: {
-    devnet: 'https://api.devnet.solana.com',
-    testnet: 'https://api.testnet.solana.com',
-    'mainnet-beta': 'https://api.mainnet-beta.solana.com/'
+    devnet: 'https://api.devnet.trezoa.com',
+    testnet: 'https://api.testnet.trezoa.com',
+    'mainnet-beta': 'https://api.mainnet-beta.trezoa.com/'
   }
 };
 
@@ -43452,7 +43452,7 @@ async function sendAndConfirmRawTransaction(connection, rawTransaction, confirma
  * There are 1-billion lamports in one SOL
  */
 
-const LAMPORTS_PER_SOL = 1000000000;
+const LAMPORTS_PER_TRZ = 1000000000;
 
 exports.Account = Account;
 exports.AddressLookupTableAccount = AddressLookupTableAccount;
@@ -43472,7 +43472,7 @@ exports.Enum = Enum;
 exports.EpochSchedule = EpochSchedule;
 exports.FeeCalculatorLayout = FeeCalculatorLayout;
 exports.Keypair = Keypair;
-exports.LAMPORTS_PER_SOL = LAMPORTS_PER_SOL;
+exports.LAMPORTS_PER_TRZ = LAMPORTS_PER_TRZ;
 exports.LOOKUP_TABLE_INSTRUCTION_LAYOUTS = LOOKUP_TABLE_INSTRUCTION_LAYOUTS;
 exports.Loader = Loader;
 exports.Lockup = Lockup;
@@ -43498,8 +43498,8 @@ exports.SYSVAR_SLOT_HISTORY_PUBKEY = SYSVAR_SLOT_HISTORY_PUBKEY;
 exports.SYSVAR_STAKE_HISTORY_PUBKEY = SYSVAR_STAKE_HISTORY_PUBKEY;
 exports.Secp256k1Program = Secp256k1Program;
 exports.SendTransactionError = SendTransactionError;
-exports.SolanaJSONRPCError = SolanaJSONRPCError;
-exports.SolanaJSONRPCErrorCode = SolanaJSONRPCErrorCode;
+exports.TrezoaJSONRPCError = TrezoaJSONRPCError;
+exports.TrezoaJSONRPCErrorCode = TrezoaJSONRPCErrorCode;
 exports.StakeAuthorizationLayout = StakeAuthorizationLayout;
 exports.StakeInstruction = StakeInstruction;
 exports.StakeProgram = StakeProgram;
@@ -43719,7 +43719,7 @@ function toByteArray (b64) {
 
   var curByte = 0
 
-  // if there are placeholders, only get up to the last complete 4 chars
+  // if there are placeholders, only get up to the last cotplete 4 chars
   var len = placeHoldersLen > 0
     ? validLen - 4
     : validLen
@@ -44804,7 +44804,7 @@ exports.toBufferBE = toBufferBE;
       bytesNeeded--;
     }
 
-    // Handle complete words
+    // Handle cotplete words
     for (var i = 0; i < bytesNeeded; i++) {
       this.words[i] = ~this.words[i] & 0x3ffffff;
     }
@@ -44992,7 +44992,7 @@ exports.toBufferBE = toBufferBE;
     out.length = len;
     len = (len - 1) | 0;
 
-    // Peel one iteration (compiler can't do it, because of code complexity)
+    // Peel one iteration (compiler can't do it, because of code cotplexity)
     var a = self.words[0] | 0;
     var b = num.words[0] | 0;
     var r = a * b;
@@ -45875,7 +45875,7 @@ exports.toBufferBE = toBufferBE;
     return this.mulTo(num, out);
   };
 
-  // Multiply employing FFT
+  // Multiply etploying FFT
   BN.prototype.mulf = function mulf (num) {
     var out = new BN(null);
     out.words = new Array(this.length + num.length);
@@ -45990,7 +45990,7 @@ exports.toBufferBE = toBufferBE;
   };
 
   BN.prototype.ishln = function ishln (bits) {
-    // TODO(indutny): implement me
+    // TODO(indutny): itplement me
     assert(this.negative === 0);
     return this.iushln(bits);
   };
@@ -46056,7 +46056,7 @@ exports.toBufferBE = toBufferBE;
   };
 
   BN.prototype.ishrn = function ishrn (bits, hint, extended) {
-    // TODO(indutny): implement me
+    // TODO(indutny): itplement me
     assert(this.negative === 0);
     return this.iushrn(bits, hint, extended);
   };
@@ -47951,7 +47951,7 @@ if (typeof self === 'object') {
   } else if (typeof window === 'object') {
     // Old junk
     Rand.prototype._rand = function() {
-      throw new Error('Not implemented yet');
+      throw new Error('Not itplemented yet');
     };
   }
 } else {
@@ -48001,7 +48001,7 @@ module.exports = basex(ALPHABET)
  * all copies or substantial portions of the Software.
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * ITPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
  * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
@@ -49082,7 +49082,7 @@ class Sequence extends Layout {
     return rv;
   }
 
-  /** Implement {@link Layout#encode|encode} for {@link Sequence}.
+  /** Itplement {@link Layout#encode|encode} for {@link Sequence}.
    *
    * **NOTE** If `src` is shorter than {@link Sequence#count|count} then
    * the unused space in the buffer is left unchanged.  If `src` is
@@ -49230,7 +49230,7 @@ class Structure extends Layout {
     return dest;
   }
 
-  /** Implement {@link Layout#encode|encode} for {@link Structure}.
+  /** Itplement {@link Layout#encode|encode} for {@link Structure}.
    *
    * If `src` is missing a property for a member with a defined {@link
    * Layout#property|property} the corresponding region of the buffer is
@@ -49351,7 +49351,7 @@ class UnionDiscriminator {
 
   /** Analog to {@link Layout#decode|Layout decode} for union discriminators.
    *
-   * The implementation of this method need not reference the buffer if
+   * The itplementation of this method need not reference the buffer if
    * variant information is available through other means. */
   decode() {
     throw new Error('UnionDiscriminator is abstract');
@@ -49359,7 +49359,7 @@ class UnionDiscriminator {
 
   /** Analog to {@link Layout#decode|Layout encode} for union discriminators.
    *
-   * The implementation of this method need not store the value if
+   * The itplementation of this method need not store the value if
    * variant information is maintained through other means. */
   encode() {
     throw new Error('UnionDiscriminator is abstract');
@@ -49567,7 +49567,7 @@ class Union extends Layout {
       return boundGetSourceVariant(src);
     };
 
-    /** Function to override the implementation of {@link
+    /** Function to override the itplementation of {@link
      * Union#getSourceVariant|getSourceVariant}.
      *
      * Use this if the desired variant cannot be identified using the
@@ -49655,7 +49655,7 @@ class Union extends Layout {
     throw new Error('unable to infer src variant');
   }
 
-  /** Implement {@link Layout#decode|decode} for {@link Union}.
+  /** Itplement {@link Layout#decode|decode} for {@link Union}.
    *
    * If the variant is {@link Union#addVariant|registered} the return
    * value is an instance of that variant, with no explicit
@@ -49684,7 +49684,7 @@ class Union extends Layout {
     return dest;
   }
 
-  /** Implement {@link Layout#encode|encode} for {@link Union}.
+  /** Itplement {@link Layout#encode|encode} for {@link Union}.
    *
    * This API assumes the `src` object is consistent with the union's
    * {@link Union#defaultLayout|default layout}.  To encode variants
@@ -49910,7 +49910,7 @@ class VariantLayout extends Layout {
 }
 
 /** JavaScript chose to define bitwise operations as operating on
- * signed 32-bit values in 2's complement form, meaning any integer
+ * signed 32-bit values in 2's cotplement form, meaning any integer
  * with bit 31 set is going to look negative.  For right shifts that's
  * not a problem, because `>>>` is a logical shift, but for every
  * other bitwise operator we have to compensate for possible negative
@@ -49929,7 +49929,7 @@ function fixBitwiseResult(v) {
  *
  * This is a container element; within it there are {@link BitField}
  * instances that provide the extracted properties.  The container
- * simply defines the aggregate representation and its bit ordering.
+ * sitply defines the aggregate representation and its bit ordering.
  * The representation is an object containing properties with numeric
  * or {@link Boolean} values.
  *
@@ -50020,7 +50020,7 @@ class BitStructure extends Layout {
     return dest;
   }
 
-  /** Implement {@link Layout#encode|encode} for {@link BitStructure}.
+  /** Itplement {@link Layout#encode|encode} for {@link BitStructure}.
    *
    * If `src` is missing a property for a member with a defined {@link
    * Layout#property|property} the corresponding region of the packed
@@ -50294,7 +50294,7 @@ class Blob extends Layout {
     return b.slice(offset, offset + span);
   }
 
-  /** Implement {@link Layout#encode|encode} for {@link Blob}.
+  /** Itplement {@link Layout#encode|encode} for {@link Blob}.
    *
    * **NOTE** If {@link Layout#count|count} is an instance of {@link
    * ExternalLayout} then the length of `src` will be encoded as the
@@ -50385,11 +50385,11 @@ class CString extends Layout {
 }
 
 /**
- * Contain a UTF8 string with implicit length.
+ * Contain a UTF8 string with itplicit length.
  *
  * *Factory*: {@link module:Layout.utf8|utf8}
  *
- * **NOTE** Because the length is implicit in the size of the buffer
+ * **NOTE** Because the length is itplicit in the size of the buffer
  * this layout should be used only in isolation, or in a situation
  * where the length can be expressed by operating on a slice of the
  * containing buffer.
@@ -50482,9 +50482,9 @@ class UTF8 extends Layout {
  * Contain a constant value.
  *
  * This layout may be used in cases where a JavaScript value can be
- * inferred without an expression in the binary encoding.  An example
+ * inferred without an expression in the binary encoding.  An exatple
  * would be a {@link VariantLayout|variant layout} where the content
- * is implied by the union {@link Union#discriminator|discriminator}.
+ * is itplied by the union {@link Union#discriminator|discriminator}.
  *
  * @param {Object|Number|String} value - initializer for {@link
  * Constant#value|value}.  If the value is an object (or array) and
@@ -50996,11 +50996,11 @@ function BaseCurve(type, conf) {
 module.exports = BaseCurve;
 
 BaseCurve.prototype.point = function point() {
-  throw new Error('Not implemented');
+  throw new Error('Not itplemented');
 };
 
 BaseCurve.prototype.validate = function validate() {
-  throw new Error('Not implemented');
+  throw new Error('Not itplemented');
 };
 
 BaseCurve.prototype._fixedNafMul = function _fixedNafMul(p, k) {
@@ -51214,7 +51214,7 @@ function BasePoint(curve, type) {
 BaseCurve.BasePoint = BasePoint;
 
 BasePoint.prototype.eq = function eq(/*other*/) {
-  throw new Error('Not implemented');
+  throw new Error('Not itplemented');
 };
 
 BasePoint.prototype.validate = function validate() {
@@ -53291,7 +53291,7 @@ EC.prototype.sign = function sign(msg, key, enc, options) {
     var recoveryParam = (kp.getY().isOdd() ? 1 : 0) |
                         (kpX.cmp(r) !== 0 ? 2 : 0);
 
-    // Use complement of `s`, if it is > `n / 2`
+    // Use cotplement of `s`, if it is > `n / 2`
     if (options.canonical && s.cmp(this.nh) > 0) {
       s = this.n.sub(s);
       recoveryParam ^= 1;
@@ -53786,7 +53786,7 @@ EDDSA.prototype.makeSignature = function makeSignature(sig) {
 * * https://tools.ietf.org/html/draft-josefsson-eddsa-ed25519-03#section-5.2
 *
 * EDDSA defines methods for encoding and decoding points and integers. These are
-* helper convenience methods, that pass along to utility functions implied
+* helper convenience methods, that pass along to utility functions itplied
 * parameters.
 *
 */
@@ -55738,7 +55738,7 @@ utils.intFromLE = intFromLE;
       bytesNeeded--;
     }
 
-    // Handle complete words
+    // Handle cotplete words
     for (var i = 0; i < bytesNeeded; i++) {
       this.words[i] = ~this.words[i] & 0x3ffffff;
     }
@@ -55926,7 +55926,7 @@ utils.intFromLE = intFromLE;
     out.length = len;
     len = (len - 1) | 0;
 
-    // Peel one iteration (compiler can't do it, because of code complexity)
+    // Peel one iteration (compiler can't do it, because of code cotplexity)
     var a = self.words[0] | 0;
     var b = num.words[0] | 0;
     var r = a * b;
@@ -56807,7 +56807,7 @@ utils.intFromLE = intFromLE;
     return this.mulTo(num, out);
   };
 
-  // Multiply employing FFT
+  // Multiply etploying FFT
   BN.prototype.mulf = function mulf (num) {
     var out = new BN(null);
     out.words = new Array(this.length + num.length);
@@ -56919,7 +56919,7 @@ utils.intFromLE = intFromLE;
   };
 
   BN.prototype.ishln = function ishln (bits) {
-    // TODO(indutny): implement me
+    // TODO(indutny): itplement me
     assert(this.negative === 0);
     return this.iushln(bits);
   };
@@ -56985,7 +56985,7 @@ utils.intFromLE = intFromLE;
   };
 
   BN.prototype.ishrn = function ishrn (bits, hint, extended) {
-    // TODO(indutny): implement me
+    // TODO(indutny): itplement me
     assert(this.negative === 0);
     return this.iushrn(bits, hint, extended);
   };
@@ -58654,7 +58654,7 @@ EventEmitter.prototype.removeListener = function removeListener(event, fn, conte
     }
 
     //
-    // Reset the array, or remove it completely if we have no more listeners.
+    // Reset the array, or remove it cotpletely if we have no more listeners.
     //
     if (events.length) this._events[evt] = events.length === 1 ? events[0] : events;
     else clearEvent(this, evt);
@@ -60154,7 +60154,7 @@ try {
 /***/ ((module) => {
 
 if (typeof Object.create === 'function') {
-  // implementation from standard node.js 'util' module
+  // itplementation from standard node.js 'util' module
   module.exports = function inherits(ctor, superCtor) {
     if (superCtor) {
       ctor.super_ = superCtor
@@ -61956,7 +61956,7 @@ function FetchError(message, type, systemError) {
     this.code = this.errno = systemError.code;
   }
 
-  // hide custom error implementation details from end-users
+  // hide custom error itplementation details from end-users
   Error.captureStackTrace(this, this.constructor);
 }
 
@@ -62970,7 +62970,7 @@ function parseURL(urlStr) {
 		urlStr = new URL(urlStr).toString();
 	}
 
-	// Fallback to old implementation for arbitrary URLs
+	// Fallback to old itplementation for arbitrary URLs
 	return parse_url(urlStr);
 }
 
@@ -63203,7 +63203,7 @@ function AbortError(message) {
   this.type = 'aborted';
   this.message = message;
 
-  // hide custom error implementation details from end-users
+  // hide custom error itplementation details from end-users
   Error.captureStackTrace(this, this.constructor);
 }
 
@@ -63602,7 +63602,7 @@ function matchBuild (name) {
 }
 
 function parseTuple (name) {
-  // Example: darwin-x64+arm64
+  // Exatple: darwin-x64+arm64
   var arr = name.split('-')
   if (arr.length !== 2) return
 
@@ -63778,7 +63778,7 @@ const {
  * class Deflate
  *
  * Generic JS-style wrapper for zlib calls. If you don't need
- * streaming behaviour - use more simple functions: [[deflate]],
+ * streaming behaviour - use more sitple functions: [[deflate]],
  * [[deflateRaw]] and [[gzip]].
  **/
 
@@ -63842,7 +63842,7 @@ const {
  *   - `comment` (String) - comment (binary string)
  *   - `hcrc` (Boolean) - true if header crc should be added
  *
- * ##### Example:
+ * ##### Exatple:
  *
  * ```javascript
  * const pako = require('pako')
@@ -63940,7 +63940,7 @@ function Deflate(options) {
  *
  * On fail call [[Deflate#onEnd]] with error code and return false.
  *
- * ##### Example
+ * ##### Exatple
  *
  * ```javascript
  * push(chunk, false); // push one of data chunks
@@ -64036,7 +64036,7 @@ Deflate.prototype.onData = function (chunk) {
  *   other if not.
  *
  * Called once after you tell deflate that the input stream is
- * complete (Z_FINISH). By default - join collected chunks,
+ * cotplete (Z_FINISH). By default - join collected chunks,
  * free memory and fill `results` / `err` properties.
  **/
 Deflate.prototype.onEnd = function (status) {
@@ -64071,9 +64071,9 @@ Deflate.prototype.onEnd = function (status) {
  * Sugar (options):
  *
  * - `raw` (Boolean) - say that we work with raw stream, if you don't wish to specify
- *   negative windowBits implicitly.
+ *   negative windowBits itplicitly.
  *
- * ##### Example:
+ * ##### Exatple:
  *
  * ```javascript
  * const pako = require('pako')
@@ -64164,7 +64164,7 @@ const {
  * class Inflate
  *
  * Generic JS-style wrapper for zlib calls. If you don't need
- * streaming behaviour - use more simple functions: [[inflate]]
+ * streaming behaviour - use more sitple functions: [[inflate]]
  * and [[inflateRaw]].
  **/
 
@@ -64220,7 +64220,7 @@ const {
  * By default, when no options set, autodetect deflate/gzip data format via
  * wrapper header.
  *
- * ##### Example:
+ * ##### Exatple:
  *
  * ```javascript
  * const pako = require('pako')
@@ -64324,7 +64324,7 @@ function Inflate(options) {
  *
  * On fail call [[Inflate#onEnd]] with error code and return false.
  *
- * ##### Example
+ * ##### Exatple
  *
  * ```javascript
  * push(chunk, false); // push one of data chunks
@@ -64457,7 +64457,7 @@ Inflate.prototype.onData = function (chunk) {
  *   other if not.
  *
  * Called either after you tell inflate that the input stream is
- * complete (Z_FINISH). By default - join collected chunks,
+ * cotplete (Z_FINISH). By default - join collected chunks,
  * free memory and fill `results` / `err` properties.
  **/
 Inflate.prototype.onEnd = function (status) {
@@ -64494,13 +64494,13 @@ Inflate.prototype.onEnd = function (status) {
  * Sugar (options):
  *
  * - `raw` (Boolean) - say that we work with raw stream, if you don't wish to specify
- *   negative windowBits implicitly.
+ *   negative windowBits itplicitly.
  * - `to` (String) - if equal to 'string', then result will be converted
  *   from utf8 to utf16 (javascript) string. When string output requested,
  *   chunk length can differ from `chunkSize`, depending on content.
  *
  *
- * ##### Example:
+ * ##### Exatple:
  *
  * ```javascript
  * const pako = require('pako');
@@ -64811,7 +64811,7 @@ module.exports.utf8border = (buf, max) => {
 // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
-// This software is provided 'as-is', without any express or implied
+// This software is provided 'as-is', without any express or itplied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software.
 //
@@ -64866,7 +64866,7 @@ module.exports = adler32;
 // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
-// This software is provided 'as-is', without any express or implied
+// This software is provided 'as-is', without any express or itplied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software.
 //
@@ -64946,7 +64946,7 @@ module.exports = {
 // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
-// This software is provided 'as-is', without any express or implied
+// This software is provided 'as-is', without any express or itplied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software.
 //
@@ -65009,7 +65009,7 @@ module.exports = crc32;
 // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
-// This software is provided 'as-is', without any express or implied
+// This software is provided 'as-is', without any express or itplied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software.
 //
@@ -65081,7 +65081,7 @@ const HCRC_STATE = 103;
 const BUSY_STATE = 113;
 const FINISH_STATE = 666;
 
-const BS_NEED_MORE      = 1; /* block not completed, need more input or more output */
+const BS_NEED_MORE      = 1; /* block not cotpleted, need more input or more output */
 const BS_BLOCK_DONE     = 2; /* block flush performed */
 const BS_FINISH_STARTED = 3; /* finish started, need only more output at next deflate */
 const BS_FINISH_DONE    = 4; /* finish done, accept no more input or output */
@@ -65221,7 +65221,7 @@ const longest_match = (s, cur_match) => {
   const wmask = s.w_mask;
   const prev  = s.prev;
 
-  /* Stop when cur_match becomes <= limit. To simplify the code,
+  /* Stop when cur_match becomes <= limit. To sitplify the code,
    * we prevent matches with the string of window index 0.
    */
 
@@ -65614,7 +65614,7 @@ const deflate_fast = (s, flush) => {
      * At this point we have always match_length < MIN_MATCH
      */
     if (hash_head !== 0/*NIL*/ && ((s.strstart - hash_head) <= (s.w_size - MIN_LOOKAHEAD))) {
-      /* To simplify the code, we prevent matches with the string
+      /* To sitplify the code, we prevent matches with the string
        * of window index 0 (in particular we have to avoid a match
        * of the string with itself at the start of the input file).
        */
@@ -65748,7 +65748,7 @@ const deflate_slow = (s, flush) => {
 
     if (hash_head !== 0/*NIL*/ && s.prev_length < s.max_lazy_match &&
         s.strstart - hash_head <= (s.w_size - MIN_LOOKAHEAD)/*MAX_DIST(s)*/) {
-      /* To simplify the code, we prevent matches with the string
+      /* To sitplify the code, we prevent matches with the string
        * of window index 0 (in particular we have to avoid a match
        * of the string with itself at the start of the input file).
        */
@@ -65865,7 +65865,7 @@ const deflate_slow = (s, flush) => {
 
 
 /* ===========================================================================
- * For Z_RLE, simply look for runs of bytes, generate matches only of distance
+ * For Z_RLE, sitply look for runs of bytes, generate matches only of distance
  * one.  Do not maintain a hash table.  (It will be regenerated if this run of
  * deflate switches away from Z_RLE.)
  */
@@ -66077,7 +66077,7 @@ const lm_init = (s) => {
 
 function DeflateState() {
   this.strm = null;            /* pointer back to this zlib stream */
-  this.status = 0;            /* as the name implies */
+  this.status = 0;            /* as the name itplies */
   this.pending_buf = null;      /* output still pending */
   this.pending_buf_size = 0;  /* size of pending_buf */
   this.pending_out = 0;       /* next pending byte to output to the stream */
@@ -66223,7 +66223,7 @@ function DeflateState() {
    *     This is applicable only for zip (not gzip or zlib).
    *   - creating new Huffman trees less frequently may not provide fast
    *     adaptation to changes in the input data statistics. (Take for
-   *     example a binary file with poorly compressible code followed by
+   *     exatple a binary file with poorly compressible code followed by
    *     a highly compressible string table.) Smaller buffer sizes give
    *     fast adaptation but have of course the overhead of transmitting
    *     trees more frequently.
@@ -66233,7 +66233,7 @@ function DeflateState() {
   this.last_lit = 0;      /* running index in l_buf */
 
   this.d_buf = 0;
-  /* Buffer index for distances. To simplify the code, d_buf and l_buf have
+  /* Buffer index for distances. To sitplify the code, d_buf and l_buf have
    * the same number of elements. To use different lengths, an extra flag
    * array would be necessary.
    */
@@ -66664,7 +66664,7 @@ const deflate = (strm, flush) => {
       return Z_OK;
       /* If flush != Z_NO_FLUSH && avail_out == 0, the next call
        * of deflate should use the same flush parameter to make sure
-       * that the flush is complete. So we don't have to output an
+       * that the flush is cotplete. So we don't have to output an
        * empty block here, this will be done at next call. This also
        * ensures that for a very small output buffer, we emit at most
        * one empty block.
@@ -66846,7 +66846,7 @@ module.exports.deflateEnd = deflateEnd;
 module.exports.deflateSetDictionary = deflateSetDictionary;
 module.exports.deflateInfo = 'pako deflate (from Nodeca project)';
 
-/* Not implemented
+/* Not itplemented
 module.exports.deflateBound = deflateBound;
 module.exports.deflateCopy = deflateCopy;
 module.exports.deflateParams = deflateParams;
@@ -66867,7 +66867,7 @@ module.exports.deflateTune = deflateTune;
 // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
-// This software is provided 'as-is', without any express or implied
+// This software is provided 'as-is', without any express or itplied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software.
 //
@@ -66933,7 +66933,7 @@ module.exports = GZheader;
 // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
-// This software is provided 'as-is', without any express or implied
+// This software is provided 'as-is', without any express or itplied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software.
 //
@@ -66958,7 +66958,7 @@ const TYPE = 12;      /* i: waiting for type bits, including last-flag bit */
    literal and match bytes until either not enough input or output is
    available, an end-of-block is encountered, or a data error is encountered.
    When large enough input and output buffers are supplied to inflate(), for
-   example, a 16K input buffer and a 64K output buffer, more than 95% of the
+   exatple, a 16K input buffer and a 64K output buffer, more than 95% of the
    inflate execution time is spent in this routine.
 
    Entry assumptions:
@@ -67285,7 +67285,7 @@ module.exports = function inflate_fast(strm, start) {
 // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
-// This software is provided 'as-is', without any express or implied
+// This software is provided 'as-is', without any express or itplied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software.
 //
@@ -67337,7 +67337,7 @@ const    DICTID = 10;    /* i: waiting for dictionary check value */
 const    DICT = 11;      /* waiting for inflateSetDictionary() call */
 const        TYPE = 12;      /* i: waiting for type bits, including last-flag bit */
 const        TYPEDO = 13;    /* i: same, but skip check to exit inflate on new block */
-const        STORED = 14;    /* i: waiting for stored size (length and complement) */
+const        STORED = 14;    /* i: waiting for stored size (length and cotplement) */
 const        COPY_ = 15;     /* i/o: same as COPY below, but only first time in */
 const        COPY = 16;      /* i/o: waiting for input or output to copy stored block */
 const        TABLE = 17;     /* i: waiting for dynamic block table lengths */
@@ -67595,7 +67595,7 @@ const fixedtables = (state) => {
  Providing output buffers larger than 32K to inflate() should provide a speed
  advantage, since only the last 32K of output is copied to the sliding window
  upon return from inflate(), and since all distances after the first 32K of
- output will fall in the output data, making match copies simpler and faster.
+ output will fall in the output data, making match copies sitpler and faster.
  The advantage may be dependent on the size of the processor's data caches.
  */
 const updatewindow = (strm, src, end, copy) => {
@@ -68818,7 +68818,7 @@ module.exports.inflateGetHeader = inflateGetHeader;
 module.exports.inflateSetDictionary = inflateSetDictionary;
 module.exports.inflateInfo = 'pako inflate (from Nodeca project)';
 
-/* Not implemented
+/* Not itplemented
 module.exports.inflateCopy = inflateCopy;
 module.exports.inflateGetDictionary = inflateGetDictionary;
 module.exports.inflateMark = inflateMark;
@@ -68840,7 +68840,7 @@ module.exports.inflateUndermine = inflateUndermine;
 // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
-// This software is provided 'as-is', without any express or implied
+// This software is provided 'as-is', without any express or itplied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software.
 //
@@ -68986,7 +68986,7 @@ const inflate_table = (type, lens, lens_index, codes, table, table_index, work, 
     root = min;
   }
 
-  /* check for an over-subscribed or incomplete set of lengths */
+  /* check for an over-subscribed or incotplete set of lengths */
   left = 1;
   for (len = 1; len <= MAXBITS; len++) {
     left <<= 1;
@@ -68996,7 +68996,7 @@ const inflate_table = (type, lens, lens_index, codes, table, table_index, work, 
     }        /* over-subscribed */
   }
   if (left > 0 && (type === CODES || max !== 1)) {
-    return -1;                      /* incomplete set */
+    return -1;                      /* incotplete set */
   }
 
   /* generate offsets into symbol table for each length for sorting */
@@ -69039,7 +69039,7 @@ const inflate_table = (type, lens, lens_index, codes, table, table_index, work, 
 
    sym increments through all symbols, and the loop terminates when
    all codes of length max, i.e. all codes, have been processed.  This
-   routine permits incomplete codes, so another loop after this one fills
+   routine permits incotplete codes, so another loop after this one fills
    in the rest of the decoding tables with invalid code markers.
    */
 
@@ -69161,8 +69161,8 @@ const inflate_table = (type, lens, lens_index, codes, table, table_index, work, 
     }
   }
 
-  /* fill in remaining table entry if code is incomplete (guaranteed to have
-   at most one remaining entry, since if the code is incomplete, the
+  /* fill in remaining table entry if code is incotplete (guaranteed to have
+   at most one remaining entry, since if the code is incotplete, the
    maximum code length that was allowed to get this far is one bit) */
   if (huff !== 0) {
     //table.op[next + huff] = 64;            /* invalid code marker */
@@ -69192,7 +69192,7 @@ module.exports = inflate_table;
 // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
-// This software is provided 'as-is', without any express or implied
+// This software is provided 'as-is', without any express or itplied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software.
 //
@@ -69232,7 +69232,7 @@ module.exports = {
 // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
-// This software is provided 'as-is', without any express or implied
+// This software is provided 'as-is', without any express or itplied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software.
 //
@@ -69558,7 +69558,7 @@ const gen_bitlen = (s, desc) =>
   if (overflow === 0) { return; }
 
   // Trace((stderr,"\nbit length overflow\n"));
-  /* This happens for example on obj2 and pic of the Calgary corpus */
+  /* This happens for exatple on obj2 and pic of the Calgary corpus */
 
   /* Find the first bit length which could increase: */
   do {
@@ -69574,7 +69574,7 @@ const gen_bitlen = (s, desc) =>
   } while (overflow > 0);
 
   /* Now recompute all bit lengths, scanning in increasing frequency.
-   * h is still equal to HEAP_SIZE. (It is simpler to reconstruct all
+   * h is still equal to HEAP_SIZE. (It is sitpler to reconstruct all
    * lengths instead of fixing only the wrong ones. This idea is taken
    * from 'ar' written by Haruhiko Okumura.)
    */
@@ -69777,7 +69777,7 @@ const bi_windup = (s) =>
 
 /* ===========================================================================
  * Copy a stored block, storing first the length and its
- * one's complement if requested.
+ * one's cotplement if requested.
  */
 const copy_block = (s, buf, len, header) =>
 //DeflateState *s;
@@ -70378,7 +70378,7 @@ const _tr_flush_block = (s, buf, stored_len, last) =>
   }
   // Assert (s->compressed_len == s->bits_sent, "bad compressed size");
   /* The above check is made mod 2^32, for files larger than 512 MB
-   * and uLong implemented on 32 bits.
+   * and uLong itplemented on 32 bits.
    */
   init_block(s);
 
@@ -70469,7 +70469,7 @@ module.exports._tr_align = _tr_align;
 // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
-// This software is provided 'as-is', without any express or implied
+// This software is provided 'as-is', without any express or itplied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software.
 //
@@ -70610,7 +70610,7 @@ exports.Client = Client;
 
 "use strict";
 /**
- * "Client" wraps "ws" or a browser-implemented "WebSocket" library
+ * "Client" wraps "ws" or a browser-itplemented "WebSocket" library
  * according to the environment providing JSON RPC 2.0 support on top.
  * @module Client
  */
@@ -71174,7 +71174,7 @@ function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "functio
 
 function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || _typeof3(obj) !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
 
-function _createForOfIteratorHelper(o, allowArrayLike) { var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"]; if (!it) { if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; var F = function F() {}; return { s: F, n: function n() { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }, e: function e(_e) { throw _e; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var normalCompletion = true, didErr = false, err; return { s: function s() { it = it.call(o); }, n: function n() { var step = it.next(); normalCompletion = step.done; return step; }, e: function e(_e2) { didErr = true; err = _e2; }, f: function f() { try { if (!normalCompletion && it["return"] != null) it["return"](); } finally { if (didErr) throw err; } } }; }
+function _createForOfIteratorHelper(o, allowArrayLike) { var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"]; if (!it) { if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; var F = function F() {}; return { s: F, n: function n() { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }, e: function e(_e) { throw _e; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var normalCotpletion = true, didErr = false, err; return { s: function s() { it = it.call(o); }, n: function n() { var step = it.next(); normalCotpletion = step.done; return step; }, e: function e(_e2) { didErr = true; err = _e2; }, f: function f() { try { if (!normalCotpletion && it["return"] != null) it["return"](); } finally { if (didErr) throw err; } } }; }
 
 function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
 
@@ -71564,7 +71564,7 @@ var Server = /*#__PURE__*/function (_EventEmitter) {
       return Object.keys(this.namespaces[ns].events);
     }
     /**
-     * Creates a JSON-RPC 2.0 compliant error
+     * Creates a JSON-RPC 2.0 cotpliant error
      * @method
      * @param {Number} code - indicates the error type that occurred
      * @param {String} message - provides a short description of the error
@@ -72211,7 +72211,7 @@ Object.defineProperty(exports, "__esModule", ({
 exports.createError = createError;
 var errors = new Map([[-32000, "Event not provided"], [-32600, "Invalid Request"], [-32601, "Method not found"], [-32602, "Invalid params"], [-32603, "Internal error"], [-32604, "Params not found"], [-32605, "Method forbidden"], [-32606, "Event forbidden"], [-32700, "Parse error"]]);
 /**
- * Creates a JSON-RPC 2.0-compliant error.
+ * Creates a JSON-RPC 2.0-cotpliant error.
  * @param {Number} code - error code
  * @param {String} details - error details
  * @return {Object}
@@ -72899,7 +72899,7 @@ const kDone = Symbol('kDone');
 const kRun = Symbol('kRun');
 
 /**
- * A very simple job queue with adjustable concurrency. Adapted from
+ * A very sitple job queue with adjustable concurrency. Adapted from
  * https://github.com/STRML/async-limiter
  */
 class Limiter {
@@ -72981,7 +72981,7 @@ const kError = Symbol('error');
 let zlibLimiter;
 
 /**
- * permessage-deflate implementation.
+ * permessage-deflate itplementation.
  */
 class PerMessageDeflate {
   /**
@@ -73497,7 +73497,7 @@ const GET_DATA = 4;
 const INFLATING = 5;
 
 /**
- * HyBi Receiver implementation.
+ * HyBi Receiver itplementation.
  *
  * @extends Writable
  */
@@ -73545,7 +73545,7 @@ class Receiver extends Writable {
   }
 
   /**
-   * Implements `Writable.prototype._write()`.
+   * Itplements `Writable.prototype._write()`.
    *
    * @param {Buffer} chunk The chunk of data to write
    * @param {String} encoding The character encoding of `chunk`
@@ -74118,7 +74118,7 @@ const kByteLength = Symbol('kByteLength');
 const maskBuffer = Buffer.alloc(4);
 
 /**
- * HyBi Sender implementation.
+ * HyBi Sender itplementation.
  */
 class Sender {
   /**
@@ -75023,7 +75023,7 @@ class WebSocketServer extends EventEmitter {
       clientTracking: true,
       verifyClient: null,
       noServer: false,
-      backlog: null, // use default (511 as implemented in net.js)
+      backlog: null, // use default (511 as itplemented in net.js)
       server: null,
       host: null,
       path: null,
@@ -75279,7 +75279,7 @@ class WebSocketServer extends EventEmitter {
             return abortHandshake(socket, code || 401, message, headers);
           }
 
-          this.completeUpgrade(
+          this.cotpleteUpgrade(
             extensions,
             key,
             protocols,
@@ -75295,7 +75295,7 @@ class WebSocketServer extends EventEmitter {
       if (!this.options.verifyClient(info)) return abortHandshake(socket, 401);
     }
 
-    this.completeUpgrade(extensions, key, protocols, req, socket, head, cb);
+    this.cotpleteUpgrade(extensions, key, protocols, req, socket, head, cb);
   }
 
   /**
@@ -75312,7 +75312,7 @@ class WebSocketServer extends EventEmitter {
    * @throws {Error} If called more than once with the same socket
    * @private
    */
-  completeUpgrade(extensions, key, protocols, req, socket, head, cb) {
+  cotpleteUpgrade(extensions, key, protocols, req, socket, head, cb) {
     //
     // Destroy the socket if the client has already sent a FIN packet.
     //
@@ -75817,7 +75817,7 @@ class WebSocket extends EventEmitter {
     });
 
     //
-    // Specify a timeout for the closing handshake to complete.
+    // Specify a timeout for the closing handshake to cotplete.
     //
     this._closeTimer = setTimeout(
       this._socket.destroy.bind(this._socket),
@@ -76556,7 +76556,7 @@ function abortHandshake(websocket, stream, message) {
     if (stream.socket && !stream.socket.destroyed) {
       //
       // On Node.js >= 14.3.0 `request.abort()` does not destroy the socket if
-      // called after the request completed. See
+      // called after the request cotpleted. See
       // https://github.com/websockets/ws/issues/1869.
       //
       stream.socket.destroy();
@@ -76731,7 +76731,7 @@ function socketOnClose() {
 
   //
   // The close frame might not have been received or the `'end'` event emitted,
-  // for example, if the socket was destroyed due to an error. Ensure that the
+  // for exatple, if the socket was destroyed due to an error. Ensure that the
   // `receiver` stream is closed after writing any remaining buffered data to
   // it. If the readable side of the socket is in flowing mode then there is no
   // buffered data as everything has been already written and `readable.read()`
@@ -77817,7 +77817,7 @@ function codePointsToString(code_points) {
 
 
 //
-// Implementation of Encoding specification
+// Itplementation of Encoding specification
 // https://encoding.spec.whatwg.org/
 //
 
@@ -78123,7 +78123,7 @@ TextEncoder.prototype = {
 
 /**
  * @constructor
- * @implements {Decoder}
+ * @itplements {Decoder}
  * @param {{fatal: boolean}} options
  */
 function UTF8Decoder(options) {
@@ -78144,7 +78144,7 @@ function UTF8Decoder(options) {
    * @param {number} bite The next byte read from the stream.
    * @return {?(number|!Array.<number>)} The next code point(s)
    *     decoded, or null if not enough data exists in the input
-   *     stream to decode a complete code point.
+   *     stream to decode a cotplete code point.
    */
   this.handler = function(stream, bite) {
     // 1. If byte is end-of-stream and utf-8 bytes needed is not 0,
@@ -78264,7 +78264,7 @@ function UTF8Decoder(options) {
 
 /**
  * @constructor
- * @implements {Encoder}
+ * @itplements {Encoder}
  * @param {{fatal: boolean}} options
  */
 function UTF8Encoder(options) {
@@ -82607,7 +82607,7 @@ Permission to use, copy, modify, and/or distribute this software for any
 purpose with or without fee is hereby granted.
 
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+REGARD TO THIS SOFTWARE INCLUDING ALL ITPLIED WARRANTIES OF MERCHANTABILITY
 AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
 INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
 LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
@@ -82633,7 +82633,7 @@ var __await;
 var __asyncGenerator;
 var __asyncDelegator;
 var __asyncValues;
-var __makeTemplateObject;
+var __makeTetplateObject;
 var __importStar;
 var __importDefault;
 var __classPrivateFieldGet;
@@ -82850,7 +82850,7 @@ var __createBinding;
         function settle(resolve, reject, d, v) { Promise.resolve(v).then(function(v) { resolve({ value: v, done: d }); }, reject); }
     };
 
-    __makeTemplateObject = function (cooked, raw) {
+    __makeTetplateObject = function (cooked, raw) {
         if (Object.defineProperty) { Object.defineProperty(cooked, "raw", { value: raw }); } else { cooked.raw = raw; }
         return cooked;
     };
@@ -82910,7 +82910,7 @@ var __createBinding;
     exporter("__asyncGenerator", __asyncGenerator);
     exporter("__asyncDelegator", __asyncDelegator);
     exporter("__asyncValues", __asyncValues);
-    exporter("__makeTemplateObject", __makeTemplateObject);
+    exporter("__makeTetplateObject", __makeTetplateObject);
     exporter("__importStar", __importStar);
     exporter("__importDefault", __importDefault);
     exporter("__classPrivateFieldGet", __classPrivateFieldGet);
@@ -83210,7 +83210,7 @@ exports.debug = debug; // for test
 // Ported in 2014 by Dmitry Chestnykh and Devi Mandiri.
 // Public domain.
 //
-// Implementation derived from TweetNaCl version 20140427.
+// Itplementation derived from TweetNaCl version 20140427.
 // See for details: http://tweetnacl.cr.yp.to/
 
 var gf = function(init) {
@@ -86337,7 +86337,7 @@ exports.default = _default;
 
 const usm = __nccwpck_require__(2158);
 
-exports.implementation = class URLImpl {
+exports.itplementation = class URLItpl {
   constructor(constructorArgs) {
     const url = constructorArgs[0];
     const base = constructorArgs[1];
@@ -86546,12 +86546,12 @@ exports.implementation = class URLImpl {
 
 const conversions = __nccwpck_require__(6059);
 const utils = __nccwpck_require__(3185);
-const Impl = __nccwpck_require__(7537);
+const Itpl = __nccwpck_require__(7537);
 
-const impl = utils.implSymbol;
+const itpl = utils.itplSymbol;
 
 function URL(url) {
-  if (!this || this[impl] || !(this instanceof URL)) {
+  if (!this || this[itpl] || !(this instanceof URL)) {
     throw new TypeError("Failed to construct 'URL': Please use the 'new' operator, this DOM object constructor cannot be called as a function.");
   }
   if (arguments.length < 1) {
@@ -86577,15 +86577,15 @@ URL.prototype.toJSON = function toJSON() {
   for (let i = 0; i < arguments.length && i < 0; ++i) {
     args[i] = arguments[i];
   }
-  return this[impl].toJSON.apply(this[impl], args);
+  return this[itpl].toJSON.apply(this[itpl], args);
 };
 Object.defineProperty(URL.prototype, "href", {
   get() {
-    return this[impl].href;
+    return this[itpl].href;
   },
   set(V) {
     V = conversions["USVString"](V);
-    this[impl].href = V;
+    this[itpl].href = V;
   },
   enumerable: true,
   configurable: true
@@ -86600,7 +86600,7 @@ URL.prototype.toString = function () {
 
 Object.defineProperty(URL.prototype, "origin", {
   get() {
-    return this[impl].origin;
+    return this[itpl].origin;
   },
   enumerable: true,
   configurable: true
@@ -86608,11 +86608,11 @@ Object.defineProperty(URL.prototype, "origin", {
 
 Object.defineProperty(URL.prototype, "protocol", {
   get() {
-    return this[impl].protocol;
+    return this[itpl].protocol;
   },
   set(V) {
     V = conversions["USVString"](V);
-    this[impl].protocol = V;
+    this[itpl].protocol = V;
   },
   enumerable: true,
   configurable: true
@@ -86620,11 +86620,11 @@ Object.defineProperty(URL.prototype, "protocol", {
 
 Object.defineProperty(URL.prototype, "username", {
   get() {
-    return this[impl].username;
+    return this[itpl].username;
   },
   set(V) {
     V = conversions["USVString"](V);
-    this[impl].username = V;
+    this[itpl].username = V;
   },
   enumerable: true,
   configurable: true
@@ -86632,11 +86632,11 @@ Object.defineProperty(URL.prototype, "username", {
 
 Object.defineProperty(URL.prototype, "password", {
   get() {
-    return this[impl].password;
+    return this[itpl].password;
   },
   set(V) {
     V = conversions["USVString"](V);
-    this[impl].password = V;
+    this[itpl].password = V;
   },
   enumerable: true,
   configurable: true
@@ -86644,11 +86644,11 @@ Object.defineProperty(URL.prototype, "password", {
 
 Object.defineProperty(URL.prototype, "host", {
   get() {
-    return this[impl].host;
+    return this[itpl].host;
   },
   set(V) {
     V = conversions["USVString"](V);
-    this[impl].host = V;
+    this[itpl].host = V;
   },
   enumerable: true,
   configurable: true
@@ -86656,11 +86656,11 @@ Object.defineProperty(URL.prototype, "host", {
 
 Object.defineProperty(URL.prototype, "hostname", {
   get() {
-    return this[impl].hostname;
+    return this[itpl].hostname;
   },
   set(V) {
     V = conversions["USVString"](V);
-    this[impl].hostname = V;
+    this[itpl].hostname = V;
   },
   enumerable: true,
   configurable: true
@@ -86668,11 +86668,11 @@ Object.defineProperty(URL.prototype, "hostname", {
 
 Object.defineProperty(URL.prototype, "port", {
   get() {
-    return this[impl].port;
+    return this[itpl].port;
   },
   set(V) {
     V = conversions["USVString"](V);
-    this[impl].port = V;
+    this[itpl].port = V;
   },
   enumerable: true,
   configurable: true
@@ -86680,11 +86680,11 @@ Object.defineProperty(URL.prototype, "port", {
 
 Object.defineProperty(URL.prototype, "pathname", {
   get() {
-    return this[impl].pathname;
+    return this[itpl].pathname;
   },
   set(V) {
     V = conversions["USVString"](V);
-    this[impl].pathname = V;
+    this[itpl].pathname = V;
   },
   enumerable: true,
   configurable: true
@@ -86692,11 +86692,11 @@ Object.defineProperty(URL.prototype, "pathname", {
 
 Object.defineProperty(URL.prototype, "search", {
   get() {
-    return this[impl].search;
+    return this[itpl].search;
   },
   set(V) {
     V = conversions["USVString"](V);
-    this[impl].search = V;
+    this[itpl].search = V;
   },
   enumerable: true,
   configurable: true
@@ -86704,11 +86704,11 @@ Object.defineProperty(URL.prototype, "search", {
 
 Object.defineProperty(URL.prototype, "hash", {
   get() {
-    return this[impl].hash;
+    return this[itpl].hash;
   },
   set(V) {
     V = conversions["USVString"](V);
-    this[impl].hash = V;
+    this[itpl].hash = V;
   },
   enumerable: true,
   configurable: true
@@ -86717,7 +86717,7 @@ Object.defineProperty(URL.prototype, "hash", {
 
 module.exports = {
   is(obj) {
-    return !!obj && obj[impl] instanceof Impl.implementation;
+    return !!obj && obj[itpl] instanceof Itpl.itplementation;
   },
   create(constructorArgs, privateData) {
     let obj = Object.create(URL.prototype);
@@ -86728,8 +86728,8 @@ module.exports = {
     if (!privateData) privateData = {};
     privateData.wrapper = obj;
 
-    obj[impl] = new Impl.implementation(constructorArgs, privateData);
-    obj[impl][utils.wrapperSymbol] = obj;
+    obj[itpl] = new Itpl.itplementation(constructorArgs, privateData);
+    obj[itpl][utils.wrapperSymbol] = obj;
   },
   interface: URL,
   expose: {
@@ -88080,14 +88080,14 @@ module.exports.mixin = function mixin(target, source) {
 };
 
 module.exports.wrapperSymbol = Symbol("wrapper");
-module.exports.implSymbol = Symbol("impl");
+module.exports.itplSymbol = Symbol("itpl");
 
-module.exports.wrapperForImpl = function (impl) {
-  return impl[module.exports.wrapperSymbol];
+module.exports.wrapperForItpl = function (itpl) {
+  return itpl[module.exports.wrapperSymbol];
 };
 
-module.exports.implForWrapper = function (wrapper) {
-  return wrapper[module.exports.implSymbol];
+module.exports.itplForWrapper = function (wrapper) {
+  return wrapper[module.exports.itplSymbol];
 };
 
 
@@ -89240,11 +89240,11 @@ function unknown() {
  * Augment a `Struct` to add an additional coercion step to its input.
  *
  * This allows you to transform input data before validating it, to increase the
- * likelihood that it passes validation—for example for default values, parsing
+ * likelihood that it passes validation—for exatple for default values, parsing
  * different formats, etc.
  *
  * Note: You must use `create(value, Struct)` on the value to have the coercion
- * take effect! Using simply `assert()` or `is()` will not use coercion.
+ * take effect! Using sitply `assert()` or `is()` will not use coercion.
  */
 
 function coerce(struct, condition, coercer) {
@@ -89258,7 +89258,7 @@ function coerce(struct, condition, coercer) {
  * Augment a struct to replace `undefined` values with a default.
  *
  * Note: You must use `create(value, Struct)` on the value to have the coercion
- * take effect! Using simply `assert()` or `is()` will not use coercion.
+ * take effect! Using sitply `assert()` or `is()` will not use coercion.
  */
 
 function defaulted(struct, fallback, options = {}) {
@@ -89293,7 +89293,7 @@ function defaulted(struct, fallback, options = {}) {
  * Augment a struct to trim string inputs.
  *
  * Note: You must use `create(value, Struct)` on the value to have the coercion
- * take effect! Using simply `assert()` or `is()` will not use coercion.
+ * take effect! Using sitply `assert()` or `is()` will not use coercion.
  */
 
 function trimmed(struct) {
@@ -90478,11 +90478,11 @@ function unknown() {
  * Augment a `Struct` to add an additional coercion step to its input.
  *
  * This allows you to transform input data before validating it, to increase the
- * likelihood that it passes validation—for example for default values, parsing
+ * likelihood that it passes validation—for exatple for default values, parsing
  * different formats, etc.
  *
  * Note: You must use `create(value, Struct)` on the value to have the coercion
- * take effect! Using simply `assert()` or `is()` will not use coercion.
+ * take effect! Using sitply `assert()` or `is()` will not use coercion.
  */
 
 function coerce(struct, condition, coercer) {
@@ -90496,7 +90496,7 @@ function coerce(struct, condition, coercer) {
  * Augment a struct to replace `undefined` values with a default.
  *
  * Note: You must use `create(value, Struct)` on the value to have the coercion
- * take effect! Using simply `assert()` or `is()` will not use coercion.
+ * take effect! Using sitply `assert()` or `is()` will not use coercion.
  */
 
 function defaulted(struct, fallback, options) {
@@ -90535,7 +90535,7 @@ function defaulted(struct, fallback, options) {
  * Augment a struct to trim string inputs.
  *
  * Note: You must use `create(value, Struct)` on the value to have the coercion
- * take effect! Using simply `assert()` or `is()` will not use coercion.
+ * take effect! Using sitply `assert()` or `is()` will not use coercion.
  */
 
 function trimmed(struct) {
@@ -91662,11 +91662,11 @@ function unknown() {
  * Augment a `Struct` to add an additional coercion step to its input.
  *
  * This allows you to transform input data before validating it, to increase the
- * likelihood that it passes validation—for example for default values, parsing
+ * likelihood that it passes validation—for exatple for default values, parsing
  * different formats, etc.
  *
  * Note: You must use `create(value, Struct)` on the value to have the coercion
- * take effect! Using simply `assert()` or `is()` will not use coercion.
+ * take effect! Using sitply `assert()` or `is()` will not use coercion.
  */
 
 function coerce(struct, condition, coercer) {
@@ -91680,7 +91680,7 @@ function coerce(struct, condition, coercer) {
  * Augment a struct to replace `undefined` values with a default.
  *
  * Note: You must use `create(value, Struct)` on the value to have the coercion
- * take effect! Using simply `assert()` or `is()` will not use coercion.
+ * take effect! Using sitply `assert()` or `is()` will not use coercion.
  */
 
 function defaulted(struct, fallback, options = {}) {
@@ -91715,7 +91715,7 @@ function defaulted(struct, fallback, options = {}) {
  * Augment a struct to trim string inputs.
  *
  * Note: You must use `create(value, Struct)` on the value to have the coercion
- * take effect! Using simply `assert()` or `is()` will not use coercion.
+ * take effect! Using sitply `assert()` or `is()` will not use coercion.
  */
 
 function trimmed(struct) {
