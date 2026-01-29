@@ -1,4 +1,4 @@
-import {AnchorProvider, BN, Program, Wallet, utils} from '@coral-xyz/trezoa'
+import {AnchorProvider, BN, Program, Wallet, utils} from '@trezoa-xyz/trezoa'
 import squadsMpl from './idl/squads_tpl.json'
 import {
   Connection,

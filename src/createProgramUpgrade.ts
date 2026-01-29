@@ -1,4 +1,4 @@
-import {AnchorProvider, BN, Program, Wallet} from '@coral-xyz/trezoa'
+import {AnchorProvider, BN, Program, Wallet} from '@trezoa-xyz/trezoa'
 import {ProgramManager} from './idl/program_manager'
 import programManager from './idl/program_manager.json'
 import {Connection, Keypair, PublicKey, SystemProgram} from '@trezoa/web3.js'

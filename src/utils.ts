@@ -1,4 +1,4 @@
-import {utils} from '@coral-xyz/trezoa'
+import {utils} from '@trezoa-xyz/trezoa'
 import {Keypair, PublicKey} from '@trezoa/web3.js'
 
 export const publicKeyFrom = (s: string, n?: string): PublicKey => {

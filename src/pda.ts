@@ -1,4 +1,4 @@
-import {utils, BN} from '@coral-xyz/trezoa'
+import {utils, BN} from '@trezoa-xyz/trezoa'
 import {PublicKey} from '@trezoa/web3.js'
 
 export const getMsPDA = (createKey: PublicKey, programId: PublicKey) =>
