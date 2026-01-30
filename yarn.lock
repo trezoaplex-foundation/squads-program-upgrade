@@ -327,12 +327,12 @@
   resolved "https://registry.yarnpkg.com/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz#75a2e8b51cb758a7553d6804a5932d7aace75c39"
   integrity sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==
 
-"@coral-xyz/trezoa@^0.26.0":
+"@trezoa-xyz/trezoa@^0.26.0":
   version "0.26.0"
-  resolved "https://registry.yarnpkg.com/@coral-xyz/trezoa/-/trezoa-0.26.0.tgz#c8e4f7177e93441afd030f22d777d54d0194d7d1"
+  resolved "https://registry.yarnpkg.com/@trezoa-xyz/trezoa/-/trezoa-0.26.0.tgz#c8e4f7177e93441afd030f22d777d54d0194d7d1"
   integrity sha512-PxRl+wu5YyptWiR9F2MBHOLLibm87Z4IMUBPreX+DYBtPM+xggvcPi0KAN7+kIL4IrIhXI8ma5V0MCXxSN1pHg==
   dependencies:
-    "@coral-xyz/borsh" "^0.26.0"
+    "@trezoa-xyz/borsh" "^0.26.0"
     "@trezoa/web3.js" "^1.68.0"
     base64-js "^1.5.1"
     bn.js "^5.1.2"
@@ -348,9 +348,9 @@
     superstruct "^0.15.4"
     toml "^3.0.0"
 
-"@coral-xyz/borsh@^0.26.0":
+"@trezoa-xyz/borsh@^0.26.0":
   version "0.26.0"
-  resolved "https://registry.yarnpkg.com/@coral-xyz/borsh/-/borsh-0.26.0.tgz#d054f64536d824634969e74138f9f7c52bbbc0d5"
+  resolved "https://registry.yarnpkg.com/@trezoa-xyz/borsh/-/borsh-0.26.0.tgz#d054f64536d824634969e74138f9f7c52bbbc0d5"
   integrity sha512-uCZ0xus0CszQPHYfWAqKS5swS1UxvePu83oOF+TWpUkedsNlg6p2p4azxZNSSqwXb9uXMFgxhuMBX9r3Xoi0vQ==
   dependencies:
     bn.js "^5.1.2"
